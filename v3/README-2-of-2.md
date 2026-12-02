@@ -22,12 +22,21 @@ one zip can need files from another.
 - `assets/2027/foto/foto-03-dashboard-640.webp`
 - `assets/2027/foto/foto-03-dashboard.webp`
 - `assets/2027/foto/foto-05-nyelv-1280.webp`
+- `assets/2027/foto/foto-05-nyelv-3x4-1280.webp`
+- `assets/2027/foto/foto-05-nyelv-3x4-640.webp`
+- `assets/2027/foto/foto-05-nyelv-3x4.webp`
 - `assets/2027/foto/foto-05-nyelv-640.webp`
 - `assets/2027/foto/foto-05-nyelv.webp`
 - `assets/2027/foto/foto-05-tudas-1280.webp`
+- `assets/2027/foto/foto-05-tudas-3x4-1280.webp`
+- `assets/2027/foto/foto-05-tudas-3x4-640.webp`
+- `assets/2027/foto/foto-05-tudas-3x4.webp`
 - `assets/2027/foto/foto-05-tudas-640.webp`
 - `assets/2027/foto/foto-05-tudas.webp`
 - `assets/2027/foto/foto-07-tanacsado-1280.webp`
+- `assets/2027/foto/foto-07-tanacsado-3x4-1280.webp`
+- `assets/2027/foto/foto-07-tanacsado-3x4-640.webp`
+- `assets/2027/foto/foto-07-tanacsado-3x4.webp`
 - `assets/2027/foto/foto-07-tanacsado-640.webp`
 - `assets/2027/foto/foto-07-tanacsado.webp`
 - `assets/2027/foto/foto-10-anya-mobil-1280.webp`
@@ -42,6 +51,8 @@ one zip can need files from another.
 - `assets/2027/hatter/hatter-dune-tukor.webp`
 - `assets/2027/hatter/hatter-dune.webp`
 - `assets/2027/hatter/hatter-hullam.webp`
+- `assets/2027/hatter/hatter-levelarnyek.webp`
+- `assets/2027/hatter/hatter-selyem.webp`
 - `assets/2027/illu/ejtoernyo.png`
 - `assets/2027/illu/ejtoernyo.webp`
 - `assets/2027/illu/feb-adatelemzes.png`
@@ -808,10 +819,14 @@ one zip can need files from another.
 - `uploads/ujszoveg2.docx`
 - `uploads/ujszoveg2.txt`
 - `uploads/xlsx.json`
+- `_runtime/` — what runs the pages in a browser; not part of the design
 
 ## Viewing
 
-To view a page, start a local web server in this folder (for example `python3 -m http.server`), then open a page through it. These are the project’s own files, so a page that relies on the editor may not run from a folder.
+Unpack all the zips into one folder, then double-click a page to open it. Each page has one added script tag, which loads `_runtime/open-from-disk.js`.
+`_runtime/` holds copies of the text files as they were at export, so a page opened this way doesn’t show later edits to them. Files over 8 MB have no copy, and copies stop at 128 MB in all.
+After editing, or if a page looks empty or broken, start a local web server in this folder (for example `python3 -m http.server`) and open the page through it.
+A page that relies on the editor, or calls Claude, may not run from a folder.
 
 ## Left out of this export
 
