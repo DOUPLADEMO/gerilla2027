@@ -432,7 +432,7 @@ html{scrollbar-width:thin;scrollbar-color:#63b6b7 #e9eeee}
 
           <button onClick="{{ ck.submit }}" style="width:100%;margin-top:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#12908d,#0b7a80);color:#fff;font:700 16px/1.25 Poppins,sans-serif;text-transform:uppercase;border-radius:14px;padding:18px 20px;min-height:58px;border:0;cursor:pointer;box-shadow:0 8px 24px rgba(11,122,128,.3)" style-hover="filter:brightness(1.12)"><span class="ms" style="font-size:20px;display:block">lock</span>{{ c.co.cta }}</button>
           <p style="margin:12px 0 0;text-align:center;font-size:14px;color:#4a5558">{{ c.co.ctaNote }}</p>
-          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center"><span style="font:700 13px Poppins,sans-serif;color:#2b302f;margin-right:4px">{{ c.co.payBy }}</span><sc-for list="{{ ck.pay }}" as="p" hint-placeholder-count="5"><span style="border:1px solid #d5dcde;border-radius:8px;padding:5px 10px;font:700 13px Poppins,sans-serif;color:#14262b;background:#fff">{{ p.t }}</span></sc-for></div>
+          <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:14px 18px;justify-content:center;align-items:center"><a href="{{ c.co.spUrl }}" target="_blank" rel="noopener" title="SimplePay fizetési tájékoztató" style="display:block"><img src="assets/pay/simplepay.webp" alt="{{ c.co.spAlt }}" width="135" height="36" style="display:block;height:36px;width:auto"></a><span aria-hidden="true" style="display:{{ ck.sepD }};width:1px;height:28px;background:#d5dcde"></span><div style="display:flex;flex-wrap:wrap;gap:12px 14px;justify-content:center;align-items:center"><sc-for list="{{ ck.pay }}" as="p" hint-placeholder-count="5"><img src="{{ p.src }}" alt="{{ p.t }}" width="{{ p.w }}" height="{{ p.h }}" loading="lazy" decoding="async" style="display:block;height:{{ p.h }}px;width:auto"></sc-for></div></div>
         </sc-if>
         <sc-if value="{{ ck.done }}" hint-placeholder-val="{{ false }}">
           <div style="text-align:center;padding:clamp(12px,3vw,32px) 0">
@@ -633,8 +633,8 @@ class Component extends DCLogic {
       company: cBox('company', !!cF.company, [CKC.company]), same: { ...cBox('same', cSame, [CKC.same]), on: () => coSet({ same: !cSame }) }, boxes: [cBox('aszf', !!cF.aszf, CKC.aszf), cBox('adat', !!cF.adat, CKC.adat)],
       submit: () => { if (cOkAll) { coSet({ stage: 'pay', tried: true }); setTimeout(go('penztar'), 60); } else { coSet({ tried: true }); setTimeout(go('co-err'), 60); } },
       back: () => coSet({ stage: '' }), email: cVal('em'),
-      lines: CKC.cart.lines.map(l => ({ a: l[0], b: l[1] })), inc: CKC.cart.inc.map(t => ({ t })), pay: CKC.pay.map(t => ({ t })), how: CKC.how.map((t, i) => ({ t, n: i + 1 })),
-      trust: CKC.trust.map(x => ({ ic: x[0], h: x[1], x: x[2] })), terms: CKC.terms.map(t => ({ t })), secure: CKC.trust[0][1], hasRoute: !!(G.theme && CKC.routes[G.theme]), route: (G.theme && CKC.routes[G.theme]) ? { n: CKC.routes[G.theme][0], x: CKC.routes[G.theme][1] } : { n: '', x: '' },
+      lines: CKC.cart.lines.map(l => ({ a: l[0], b: l[1] })), inc: CKC.cart.inc.map(t => ({ t })), pay: CKC.pay.map(p => ({ t: p[0], src: p[1], w: p[2], h: p[3] })), how: CKC.how.map((t, i) => ({ t, n: i + 1 })),
+      trust: CKC.trust.map(x => ({ ic: x[0], h: x[1], x: x[2] })), terms: CKC.terms.map(t => ({ t })), secure: CKC.trust[0][1], sepD: on(s.narrow, 'none', 'block'), hasRoute: !!(G.theme && CKC.routes[G.theme]), route: (G.theme && CKC.routes[G.theme]) ? { n: CKC.routes[G.theme][0], x: CKC.routes[G.theme][1] } : { n: '', x: '' },
       cardDisp: on(s.ckCard, 'block', 'none'), cardIco: on(s.ckCard, 'remove', 'add'), cardExp: s.ckCard ? 'true' : 'false', cardTog: () => set({ ckCard: !s.ckCard }) };
     const showBar = s.scrolled && !s.barHide;
     const showPill = s.scrolled && s.route < 0 && !s.barHide && !(s.narrow && showBar);
