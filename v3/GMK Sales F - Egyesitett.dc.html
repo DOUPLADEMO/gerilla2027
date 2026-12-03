@@ -371,6 +371,14 @@ html{scrollbar-width:thin;scrollbar-color:#63b6b7 #e9eeee}
   </div>
 </section>
 
+<!-- 13 SZAKKÉPESÍTÉS -->
+<section style="max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,104px) 24px">
+  <div style="background:#f3eafc;border-radius:36px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px;align-items:stretch">
+    <div><h2 style="margin:0 0 14px;font:800 clamp(24px,3vw,36px)/1.15 Poppins,sans-serif;text-wrap:balance">{{ c.qual.h }}</h2><sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><div style="margin:0 0 14px"><button onClick="{{ tglQual }}" style="background:none;border:0;padding:10px 0;margin:-4px 0 0;font:700 14px Poppins,sans-serif;color:#2f7f80;cursor:pointer;border-bottom:2px solid #2f7f80;min-height:44px">{{ lblQual }} <span class="ms" style="font-size:16px;vertical-align:-3px">{{ icoQual }}</span></button></div></sc-if><p style="display:{{ dQual }};margin:0 0 22px">{{ c.qual.p }}</p><div style="display:grid;gap:10px"><sc-for list="{{ qitems }}" as="q" hint-placeholder-count="5"><div style="background:#fff;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:15px"><b>{{ q.a }}</b><span style="color:#9b51e0;font-weight:700;text-align:right">{{ q.b }}</span></div></sc-for></div></div>
+    <div style="display:flex;flex-direction:column;gap:14px"><div style="background:#fff;border-radius:20px;padding:22px"><h3 style="margin:0 0 8px;font:800 17px/1.35 Poppins,sans-serif">{{ c.qual.qh }}</h3><p style="margin:0;font-size:15px">{{ c.qual.qa }}</p></div><div style="background:#fff;border-radius:20px;padding:22px;font-size:15px">{{ c.qual.proof }}</div><div><button style="display:inline-flex;align-items:center;background:#2b302f;color:#fff;font:700 14px/1.2 Poppins,sans-serif;text-transform:uppercase;border-radius:12px;padding:16px 24px;min-height:52px;border:0;cursor:pointer" style-hover="background:#0c181b">{{ c.qual.cta }}</button></div><img src="assets/2027/foto/foto-13-tesztelo-1280.webp" srcset="assets/2027/foto/foto-13-tesztelo-640.webp 640w, assets/2027/foto/foto-13-tesztelo-1280.webp 1280w, assets/2027/foto/foto-13-tesztelo.webp 1920w" sizes="(max-width:760px) 100vw, 560px" alt="Junior szoftvertesztelő két monitor előtt" width="1920" height="1080" loading="lazy" decoding="async" style="display:block;flex:1;width:100%;height:0;min-height:150px;object-fit:cover;object-position:60% 40%;border-radius:20px"></div>
+  </div>
+</section>
+
 <!-- 11 AJÁNLAT + ÁR -->
 <section id="ar" style="position:relative;overflow:hidden;color:#dde2e3;background:linear-gradient(90deg,rgba(12,24,27,.94),rgba(12,24,27,.7)),url(assets/2027/hatter/hatter-dune-tukor.webp) center/cover">
   <div style="position:absolute;width:560px;height:560px;right:-100px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(91,174,175,.45),transparent 65%);filter:blur(30px);animation:gmkDrift 16s ease-in-out infinite alternate;pointer-events:none"></div>
@@ -396,11 +404,90 @@ html{scrollbar-width:thin;scrollbar-color:#63b6b7 #e9eeee}
   </div>
 </section>
 
-<!-- 13 SZAKKÉPESÍTÉS -->
-<section style="max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,104px) 24px">
-  <div style="background:#f3eafc;border-radius:36px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px;align-items:stretch">
-    <div><h2 style="margin:0 0 14px;font:800 clamp(24px,3vw,36px)/1.15 Poppins,sans-serif;text-wrap:balance">{{ c.qual.h }}</h2><sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><div style="margin:0 0 14px"><button onClick="{{ tglQual }}" style="background:none;border:0;padding:10px 0;margin:-4px 0 0;font:700 14px Poppins,sans-serif;color:#2f7f80;cursor:pointer;border-bottom:2px solid #2f7f80;min-height:44px">{{ lblQual }} <span class="ms" style="font-size:16px;vertical-align:-3px">{{ icoQual }}</span></button></div></sc-if><p style="display:{{ dQual }};margin:0 0 22px">{{ c.qual.p }}</p><div style="display:grid;gap:10px"><sc-for list="{{ qitems }}" as="q" hint-placeholder-count="5"><div style="background:#fff;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:15px"><b>{{ q.a }}</b><span style="color:#9b51e0;font-weight:700;text-align:right">{{ q.b }}</span></div></sc-for></div></div>
-    <div style="display:flex;flex-direction:column;gap:14px"><div style="background:#fff;border-radius:20px;padding:22px"><h3 style="margin:0 0 8px;font:800 17px/1.35 Poppins,sans-serif">{{ c.qual.qh }}</h3><p style="margin:0;font-size:15px">{{ c.qual.qa }}</p></div><div style="background:#fff;border-radius:20px;padding:22px;font-size:15px">{{ c.qual.proof }}</div><div><button style="display:inline-flex;align-items:center;background:#2b302f;color:#fff;font:700 14px/1.2 Poppins,sans-serif;text-transform:uppercase;border-radius:12px;padding:16px 24px;min-height:52px;border:0;cursor:pointer" style-hover="background:#0c181b">{{ c.qual.cta }}</button></div><img src="assets/2027/foto/foto-13-tesztelo-1280.webp" srcset="assets/2027/foto/foto-13-tesztelo-640.webp 640w, assets/2027/foto/foto-13-tesztelo-1280.webp 1280w, assets/2027/foto/foto-13-tesztelo.webp 1920w" sizes="(max-width:760px) 100vw, 560px" alt="Junior szoftvertesztelő két monitor előtt" width="1920" height="1080" loading="lazy" decoding="async" style="display:block;flex:1;width:100%;height:0;min-height:150px;object-fit:cover;object-position:60% 40%;border-radius:20px"></div>
+<!-- 11/B PÉNZTÁR -->
+<section id="penztar" style="background:linear-gradient(180deg,#ffffff 0%,#f4f7f7 100%)">
+  <div style="max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,96px) 24px clamp(40px,6vw,72px)">
+    <div style="max-width:760px;margin:0 0 28px">
+      <div style="display:inline-flex;align-items:center;gap:8px;font:700 13px ui-monospace,Menlo,monospace;color:#2f7f80;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em"><span class="ms" style="font-size:18px;display:block">shopping_cart</span>{{ c.co.kick }}</div>
+      <h2 style="margin:0 0 12px;font:800 clamp(26px,3.2vw,40px)/1.12 Poppins,sans-serif;text-wrap:balance">{{ c.co.h }}</h2>
+      <p style="margin:0;font-size:16px;color:#4a5558">{{ c.co.sub }}</p>
+    </div>
+    <ol aria-label="A csatlakozás lépései" style="list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px 0;align-items:center"><sc-for list="{{ ck.steps }}" as="t" hint-placeholder-count="4"><li style="display:flex;align-items:center"><span style="display:inline-flex;align-items:center;gap:10px;font:700 14px Poppins,sans-serif;color:{{ t.lc }}"><span style="width:32px;height:32px;border-radius:50%;background:{{ t.bg }};color:{{ t.fg }};display:flex;align-items:center;justify-content:center;font:800 14px Poppins,sans-serif"><sc-if value="{{ t.done }}" hint-placeholder-val="{{ false }}"><span class="ms" style="font-size:18px;display:block">check</span></sc-if><sc-if value="{{ t.showN }}" hint-placeholder-val="{{ true }}">{{ t.n }}</sc-if></span>{{ t.t }}</span><sc-if value="{{ t.line }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display:block;width:clamp(16px,4vw,48px);height:2px;margin:0 12px;background:{{ t.lineBg }}"></span></sc-if></li></sc-for></ol>
+
+    <div style="display:grid;grid-template-columns:{{ ck.cols }};gap:28px;align-items:start">
+      <!-- űrlap -->
+      <div style="order:{{ ck.formOrd }};background:#fff;border:1px solid #e3e8eb;border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:0 10px 40px rgba(20,38,43,.06)">
+        <sc-if value="{{ ck.form }}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{ ck.showErr }}" hint-placeholder-val="{{ false }}"><div id="co-err" role="alert" style="display:flex;gap:10px;align-items:flex-start;background:#fdecec;color:#9b2c2c;border-radius:14px;padding:12px 16px;margin:0 0 20px;font:600 14px/1.45 Poppins,sans-serif"><span class="ms" style="font-size:20px;display:block">error</span><span>{{ c.co.err.all }}</span></div></sc-if>
+          <h3 style="display:flex;align-items:center;gap:12px;margin:0 0 16px;font:800 18px Poppins,sans-serif"><span style="width:30px;height:30px;border-radius:50%;background:#14262b;color:#fff;display:flex;align-items:center;justify-content:center;font:800 14px Poppins,sans-serif">1</span>{{ c.co.s1 }}</h3>
+          <div style="display:grid;grid-template-columns:{{ ck.g2 }};gap:14px 16px;margin-bottom:28px"><sc-for list="{{ ck.f1 }}" as="f" hint-placeholder-count="4"><div style="display:grid;gap:6px;align-content:start"><label for="{{ f.id }}" style="font:600 14px Poppins,sans-serif;color:#2b302f">{{ f.l }} <span style="color:#d64545">*</span></label><input id="{{ f.id }}" name="{{ f.id }}" type="{{ f.type }}" autocomplete="{{ f.ac }}" inputmode="{{ f.im }}" value="{{ f.v }}" onChange="{{ f.on }}" placeholder="{{ f.ph }}" aria-invalid="{{ f.inv }}" style="display:block;width:100%;box-sizing:border-box;border:1.5px solid {{ f.bd }};border-radius:12px;padding:12px 14px;min-height:48px;font:500 16px Poppins,sans-serif;color:#2b302f;background:{{ f.bg }}"><sc-if value="{{ f.hasErr }}" hint-placeholder-val="{{ false }}"><div style="color:#c0392b;font:600 13px Poppins,sans-serif">{{ f.err }}</div></sc-if><sc-if value="{{ f.hasHint }}" hint-placeholder-val="{{ false }}"><div style="color:#5b666b;font-size:13px">{{ f.hint }}</div></sc-if></div></sc-for></div>
+
+          <h3 style="display:flex;align-items:center;gap:12px;margin:0 0 12px;font:800 18px Poppins,sans-serif"><span style="width:30px;height:30px;border-radius:50%;background:#14262b;color:#fff;display:flex;align-items:center;justify-content:center;font:800 14px Poppins,sans-serif">2</span>{{ c.co.s2 }}</h3>
+          <div style="display:flex;align-items:center;gap:6px;margin:0 0 10px"><button type="button" role="checkbox" aria-checked="{{ ck.company.ac }}" aria-label="{{ ck.company.a }}" onClick="{{ ck.company.on }}" style="flex:none;width:44px;height:44px;margin-left:-9px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer"><span style="width:24px;height:24px;border-radius:7px;border:2px solid {{ ck.company.bd }};background:{{ ck.company.bg }};display:flex;align-items:center;justify-content:center;color:#fff;box-sizing:border-box"><span class="ms" style="font-size:18px;display:{{ ck.company.tick }}">check</span></span></button><span onClick="{{ ck.company.on }}" style="cursor:pointer;font:600 15px Poppins,sans-serif">{{ ck.company.a }}</span></div>
+          <div style="display:grid;grid-template-columns:{{ ck.g2 }};gap:14px 16px;margin-bottom:12px"><sc-for list="{{ ck.f2 }}" as="f" hint-placeholder-count="4"><div style="display:grid;gap:6px;align-content:start"><label for="{{ f.id }}" style="font:600 14px Poppins,sans-serif;color:#2b302f">{{ f.l }} <span style="color:#d64545">*</span></label><input id="{{ f.id }}" name="{{ f.id }}" type="{{ f.type }}" autocomplete="{{ f.ac }}" inputmode="{{ f.im }}" value="{{ f.v }}" onChange="{{ f.on }}" placeholder="{{ f.ph }}" aria-invalid="{{ f.inv }}" style="display:block;width:100%;box-sizing:border-box;border:1.5px solid {{ f.bd }};border-radius:12px;padding:12px 14px;min-height:48px;font:500 16px Poppins,sans-serif;color:#2b302f;background:{{ f.bg }}"><sc-if value="{{ f.hasErr }}" hint-placeholder-val="{{ false }}"><div style="color:#c0392b;font:600 13px Poppins,sans-serif">{{ f.err }}</div></sc-if></div></sc-for></div>
+          <div style="display:flex;align-items:center;gap:6px;margin:0 0 6px"><button type="button" role="checkbox" aria-checked="{{ ck.same.ac }}" aria-label="{{ ck.same.a }}" onClick="{{ ck.same.on }}" style="flex:none;width:44px;height:44px;margin-left:-9px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer"><span style="width:24px;height:24px;border-radius:7px;border:2px solid {{ ck.same.bd }};background:{{ ck.same.bg }};display:flex;align-items:center;justify-content:center;color:#fff;box-sizing:border-box"><span class="ms" style="font-size:18px;display:{{ ck.same.tick }}">check</span></span></button><span onClick="{{ ck.same.on }}" style="cursor:pointer;font:600 15px Poppins,sans-serif">{{ ck.same.a }}</span></div>
+          <sc-if value="{{ ck.postal }}" hint-placeholder-val="{{ false }}"><div style="background:#f4f7f7;border-radius:18px;padding:18px;margin:4px 0 8px"><h4 style="margin:0 0 12px;font:800 15px Poppins,sans-serif">{{ c.co.postal }}</h4><div style="display:grid;grid-template-columns:{{ ck.g2 }};gap:14px 16px"><sc-for list="{{ ck.f3 }}" as="f" hint-placeholder-count="4"><div style="display:grid;gap:6px;align-content:start"><label for="{{ f.id }}" style="font:600 14px Poppins,sans-serif;color:#2b302f">{{ f.l }} <span style="color:#d64545">*</span></label><input id="{{ f.id }}" name="{{ f.id }}" type="{{ f.type }}" autocomplete="{{ f.ac }}" inputmode="{{ f.im }}" value="{{ f.v }}" onChange="{{ f.on }}" placeholder="{{ f.ph }}" aria-invalid="{{ f.inv }}" style="display:block;width:100%;box-sizing:border-box;border:1.5px solid {{ f.bd }};border-radius:12px;padding:12px 14px;min-height:48px;font:500 16px Poppins,sans-serif;color:#2b302f;background:#fff"><sc-if value="{{ f.hasErr }}" hint-placeholder-val="{{ false }}"><div style="color:#c0392b;font:600 13px Poppins,sans-serif">{{ f.err }}</div></sc-if></div></sc-for></div></div></sc-if>
+
+          <div style="border-top:1px solid #e3e8eb;margin:18px 0 8px;padding-top:12px;display:grid;gap:2px"><sc-for list="{{ ck.boxes }}" as="x" hint-placeholder-count="2"><div><div style="display:flex;align-items:center;gap:6px"><button type="button" role="checkbox" aria-checked="{{ x.ac }}" aria-label="{{ x.lab }}" onClick="{{ x.on }}" style="flex:none;width:44px;height:44px;margin-left:-9px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer"><span style="width:24px;height:24px;border-radius:7px;border:2px solid {{ x.bd }};background:{{ x.bg }};display:flex;align-items:center;justify-content:center;color:#fff;box-sizing:border-box"><span class="ms" style="font-size:18px;display:{{ x.tick }}">check</span></span></button><span style="font:500 15px/1.45 Poppins,sans-serif"><span onClick="{{ x.on }}" style="cursor:pointer">{{ x.a }}</span><a href="{{ x.u }}" target="_blank" rel="noopener" style="color:#2f7f80;font-weight:700">{{ x.b }}</a><span onClick="{{ x.on }}" style="cursor:pointer">{{ x.c }}</span> <span style="color:#d64545">*</span></span></div><sc-if value="{{ x.hasErr }}" hint-placeholder-val="{{ false }}"><div style="color:#c0392b;font:600 13px Poppins,sans-serif;margin:-6px 0 6px 38px">{{ x.err }}</div></sc-if></div></sc-for></div>
+
+          <button onClick="{{ ck.submit }}" style="width:100%;margin-top:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#12908d,#0b7a80);color:#fff;font:700 16px/1.25 Poppins,sans-serif;text-transform:uppercase;border-radius:14px;padding:18px 20px;min-height:58px;border:0;cursor:pointer;box-shadow:0 8px 24px rgba(11,122,128,.3)" style-hover="filter:brightness(1.12)"><span class="ms" style="font-size:20px;display:block">lock</span>{{ c.co.cta }}</button>
+          <p style="margin:12px 0 0;text-align:center;font-size:14px;color:#4a5558">{{ c.co.ctaNote }}</p>
+          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center"><span style="font:700 13px Poppins,sans-serif;color:#2b302f;margin-right:4px">{{ c.co.payBy }}</span><sc-for list="{{ ck.pay }}" as="p" hint-placeholder-count="5"><span style="border:1px solid #d5dcde;border-radius:8px;padding:5px 10px;font:700 13px Poppins,sans-serif;color:#14262b;background:#fff">{{ p.t }}</span></sc-for></div>
+        </sc-if>
+        <sc-if value="{{ ck.done }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:clamp(12px,3vw,32px) 0">
+            <span style="width:72px;height:72px;margin:0 auto 18px;border-radius:50%;background:#e6f4f4;color:#0b7a80;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:40px;display:block">credit_card</span></span>
+            <h3 style="margin:0 0 10px;font:800 clamp(22px,2.4vw,28px)/1.2 Poppins,sans-serif">{{ c.co.done.h }}</h3>
+            <p style="margin:0 auto 18px;max-width:460px;font-size:15px;color:#4a5558">{{ c.co.done.x }}</p>
+            <div style="display:inline-block;background:#f4f7f7;border-radius:14px;padding:12px 18px;font-size:14px;margin-bottom:20px">{{ c.co.done.to }} <b>{{ ck.email }}</b></div>
+            <div><button onClick="{{ ck.back }}" style="background:#fff;border:2px solid #2b302f;color:#2b302f;border-radius:12px;padding:12px 24px;min-height:48px;font:700 14px Poppins,sans-serif;cursor:pointer">{{ c.co.done.back }}</button></div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- kosár -->
+      <div style="order:{{ ck.cartOrd }};position:{{ stickyPos }};top:92px;display:grid;gap:16px">
+        <div style="background:linear-gradient(160deg,#16292f,#0c181b);border-radius:28px;border:1px solid rgba(102,193,195,.55);box-shadow:0 0 40px rgba(91,174,175,.18);padding:clamp(20px,2.6vw,30px);color:#fff">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px"><span class="ms" style="font-size:22px;display:block;color:#84e0db">shopping_cart</span><h3 style="margin:0;font:800 20px Poppins,sans-serif">{{ c.co.cart.h }}</h3></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:rgba(48,99,100,.35);border-radius:18px;padding:14px">
+            <span style="flex:none;width:52px;height:52px;border-radius:14px;background:#0c181b;border:1px solid rgba(102,193,195,.5);display:flex;align-items:center;justify-content:center"><img src="logo-white.png" alt="" style="width:40px;height:auto;display:block"></span>
+            <div style="flex:1 1 150px;min-width:0"><div style="font:700 15px/1.3 Poppins,sans-serif">{{ c.co.cart.item }}</div><div style="font-size:13px;color:#c9d4d6;margin-top:2px">{{ c.co.cart.itemSub }}</div></div>
+            <div style="text-align:right;flex:none;margin-left:auto"><div style="font-size:13px;color:#96afb2;text-decoration:line-through">{{ c.co.cart.old }}</div><div style="font:800 17px Poppins,sans-serif;color:#84e0db;white-space:nowrap">{{ c.co.cart.price }}<span style="font:600 12px Poppins,sans-serif;color:#c9d4d6">{{ c.co.cart.per }}</span></div></div>
+          </div>
+          <div style="display:grid;gap:8px;margin:16px 0 0;font-size:14px"><sc-for list="{{ ck.lines }}" as="l" hint-placeholder-count="2"><div style="display:flex;justify-content:space-between;gap:12px;color:#c9d4d6"><span>{{ l.a }}</span><span style="white-space:nowrap">{{ l.b }}</span></div></sc-for></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid rgba(102,193,195,.35);margin-top:14px;padding-top:14px"><span style="font:700 15px Poppins,sans-serif">{{ c.co.cart.totL }}</span><span style="font:800 clamp(26px,2.6vw,32px) Poppins,sans-serif;color:#84e0db;white-space:nowrap">{{ c.co.cart.tot }}</span></div>
+          <p style="margin:10px 0 16px;font-size:13px;line-height:1.5;color:#c9d4d6">{{ c.co.cart.next }}</p>
+          <div style="display:grid;gap:8px"><sc-for list="{{ ck.inc }}" as="i" hint-placeholder-count="4"><div style="display:flex;gap:10px;font-size:14px;color:#dde2e3"><span class="ms" style="font-size:18px;display:block;color:#84e0db">check_circle</span><span>{{ i.t }}</span></div></sc-for></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:#c9d4d6"><span class="ms" style="font-size:16px;display:block;color:#84e0db">lock</span>{{ ck.secure }}</div>
+        </div>
+        <div style="background:#fff;border:1px solid #e3e8eb;border-radius:24px;padding:22px">
+          <h3 style="margin:0 0 14px;font:800 17px Poppins,sans-serif">{{ c.co.howH }}</h3>
+          <ol style="list-style:none;margin:0;padding:0;display:grid;gap:12px"><sc-for list="{{ ck.how }}" as="h" hint-placeholder-count="3"><li style="display:flex;gap:12px;align-items:flex-start;font-size:15px"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:#63b6b7;color:#0c181b;display:flex;align-items:center;justify-content:center;font:800 13px Poppins,sans-serif">{{ h.n }}</span><span style="padding-top:3px">{{ h.t }}</span></li></sc-for></ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- bizalom -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:28px"><sc-for list="{{ ck.trust }}" as="t" hint-placeholder-count="4"><div style="background:#fff;border:1px solid #e3e8eb;border-radius:22px;padding:20px"><span style="width:46px;height:46px;border-radius:50%;background:#e6f4f4;color:#0b7a80;display:flex;align-items:center;justify-content:center;margin-bottom:12px"><span class="ms" style="font-size:24px;display:block">{{ t.ic }}</span></span><div style="font:800 15px/1.35 Poppins,sans-serif;margin-bottom:6px">{{ t.h }}</div><div style="font-size:14px;color:#4a5558">{{ t.x }}</div></div></sc-for></div>
+
+    <!-- feltételek + segítség -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:14px;align-items:start">
+      <div style="background:#fff;border:1px solid #e3e8eb;border-radius:22px;padding:22px">
+        <h3 style="display:flex;align-items:center;gap:10px;margin:0 0 14px;font:800 17px Poppins,sans-serif"><span class="ms" style="font-size:22px;display:block;color:#0b7a80">receipt_long</span>{{ c.co.termsH }}</h3>
+        <ul style="list-style:none;margin:0;padding:0;display:grid;gap:10px"><sc-for list="{{ ck.terms }}" as="t" hint-placeholder-count="6"><li style="display:flex;gap:10px;font-size:14px;line-height:1.5"><span class="ms" style="font-size:18px;display:block;color:#2f7f80;margin-top:1px">check</span><span>{{ t.t }}</span></li></sc-for></ul>
+      </div>
+      <div style="display:grid;gap:14px">
+        <div style="background:#14262b;color:#dde2e3;border-radius:22px;padding:22px">
+          <h3 style="display:flex;align-items:center;gap:10px;margin:0 0 10px;font:800 17px Poppins,sans-serif;color:#fff"><span class="ms" style="font-size:22px;display:block;color:#84e0db">support_agent</span>{{ c.co.helpH }}</h3>
+          <p style="margin:0 0 14px;font-size:14px">{{ c.co.help }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px"><a href="{{ c.co.tel }}" style="display:inline-flex;align-items:center;gap:8px;background:#63b6b7;color:#0c181b;border-radius:12px;padding:10px 16px;min-height:44px;box-sizing:border-box;font:700 14px Poppins,sans-serif;text-decoration:none"><span class="ms" style="font-size:18px;display:block">call</span>06-20-779-3373</a><a href="{{ c.co.mail }}" style="display:inline-flex;align-items:center;gap:8px;border:1.5px solid #63b6b7;color:#fff;border-radius:12px;padding:10px 16px;min-height:44px;box-sizing:border-box;font:700 14px Poppins,sans-serif;text-decoration:none"><span class="ms" style="font-size:18px;display:block">mail</span>info@gerillamentorklub.hu</a></div>
+        </div>
+        <div style="background:#fff;border:1px solid #e3e8eb;border-radius:22px;overflow:hidden">
+          <button onClick="{{ ck.cardTog }}" aria-expanded="{{ ck.cardExp }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:0;padding:18px 22px;min-height:56px;cursor:pointer;font:700 15px Poppins,sans-serif;color:#2b302f;text-align:left"><span style="display:flex;align-items:center;gap:10px"><span class="ms" style="font-size:20px;display:block;color:#0b7a80">credit_card</span>{{ c.co.cardH }}</span><span class="ms" style="font-size:20px;display:block;color:#2f7f80">{{ ck.cardIco }}</span></button>
+          <div style="display:{{ ck.cardDisp }};padding:0 22px 20px;font-size:14px;line-height:1.55">{{ c.co.card }}</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -440,15 +527,15 @@ html{scrollbar-width:thin;scrollbar-color:#63b6b7 #e9eeee}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { ready: false, route: -1, feb: 0, pill: 0, mo: {}, catMod: 0, filt: 0, faq: {}, faqAll: false, nowOpen: false, aboutOpen: false, narrow: false, mid: false, scrolled: false, barHide: false, prog: 0, notes: false, d90: false, f90: 0, vt: false, vg: -1, vq: '', vn: 24, wf: '', trN: 12, det: {} };
+  state = { ready: false, route: -1, feb: 0, pill: 0, mo: {}, catMod: 0, filt: 0, faq: {}, faqAll: false, nowOpen: false, aboutOpen: false, narrow: false, mid: false, scrolled: false, barHide: false, prog: 0, notes: false, d90: false, f90: 0, vt: false, vg: -1, vq: '', vn: 24, wf: '', trN: 12, det: {}, co: {}, ckCard: false };
   go = (id) => () => { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 84, behavior: 'smooth' }); };
   componentDidMount() {
     const init = () => { if (window.GMK && window.GMKI_mount) { window.GMKI_mount(); this.setState(window.GMK.febIdx >= 0 ? { ready: true, feb: window.GMK.febIdx } : { ready: true }); } else setTimeout(init, 40); };
     init();
     setTimeout(() => window.GMKM && window.GMKM.init(), 300);
     this._sc = () => {
-      const y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight, ar = document.getElementById('ar'); let hide = false;
-      if (ar) { const r = ar.getBoundingClientRect(); hide = r.top < window.innerHeight * 0.8 && r.bottom > 0; }
+      const y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight; let hide = false;
+      ['ar', 'penztar'].forEach(id => { const el = document.getElementById(id); if (el) { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight * 0.8 && r.bottom > 0) hide = true; } });
       const o = { prog: h > 0 ? Math.round(y / h * 100) : 0, scrolled: y > 620, barHide: hide };
       this.setState(o);
     };
@@ -526,6 +613,28 @@ class Component extends DCLogic {
   const mono = (n) => { const p = (n || '').trim().split(/\s+/).filter(Boolean); return p.length ? (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase() : ''; };
   const stories = [...(G.demo && s.filt === 0 ? (C.res.samples || []).map(x => ({ sample: true, hbg: '#d5dcde', hpad: '52px 22px 20px', ini: '', noIni: true, mc: '#d5dcde', nm: x[0], w: '', bigT: x[1], x: x[2], t: 'Minta' })) : []), ...C.res.s.filter(x => s.filt === 0 || x.t === fl).map(x => ({ sample: false, hbg: 'linear-gradient(135deg,#d3efed,#e9f6e6)', hpad: '20px 22px', ini: mono(x.n), noIni: !mono(x.n), mc: MC[x.t] || '#8fdcd9', pend: x.pend, nm: x.n || 'Tagunk', w: x.w, bigT: x.big || x.t, x: x.x, t: x.t }))];
     const faq = C.faq.items.map((q, i) => ({ q: q[0], a: q[1], i })).slice(0, s.faqAll ? 99 : 6).map(q => { const o = !!s.faq[q.i]; return { q: q.q, a: q.a, ico: on(o, 'remove', 'add'), disp: on(o, 'block', 'none'), onClick: () => set({ faq: { ...s.faq, [q.i]: !o } }) }; });
+    const CKC = C.co, cF = s.co || {}, cVal = (k) => String(cF[k] || '').trim(), cSame = cF.same !== false, cErr = {};
+    ['ln', 'fn', 'em', 'ph', 'name', 'zip', 'city', 'street'].concat(cF.company ? ['tax'] : []).concat(cSame ? [] : ['pname', 'pzip', 'pcity', 'pstreet']).forEach(k => { if (!cVal(k)) cErr[k] = CKC.err.req; });
+    if (cVal('em') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cVal('em'))) cErr.em = CKC.err.em;
+    if (cVal('ph') && cVal('ph').replace(/\D/g, '').length < 9) cErr.ph = CKC.err.ph;
+    ['zip', 'pzip'].forEach(k => { if (cVal(k) && !/^\d{4}$/.test(cVal(k))) cErr[k] = CKC.err.zip; });
+    if (cF.company && cVal('tax') && !/^\d{8}-?\d-?\d{2}$/.test(cVal('tax'))) cErr.tax = CKC.err.tax;
+    if (!cF.aszf) cErr.aszf = CKC.err.box; if (!cF.adat) cErr.adat = CKC.err.box;
+    const cOkP = !cErr.ln && !cErr.fn && !cErr.em && !cErr.ph, cOkB = !Object.keys(cErr).some(k => !['ln', 'fn', 'em', 'ph', 'aszf', 'adat'].includes(k)), cOkAll = Object.keys(cErr).length === 0;
+    const coSet = (o) => set({ co: { ...(s.co || {}), ...o } });
+    const cFld = (k) => { const d = CKC.f[k], er = cF.tried ? (cErr[k] || '') : ''; return { id: 'co-' + k, l: d[0], ph: d[1], ac: d[2], type: d[3], im: /zip/.test(k) ? 'numeric' : (d[3] === 'tel' ? 'tel' : (d[3] === 'email' ? 'email' : 'text')), v: cF[k] || '', on: (e) => coSet({ [k]: e.target.value }), bd: er ? '#d64545' : '#c9d3d6', bg: er ? '#fff8f8' : '#fff', inv: er ? 'true' : 'false', hasErr: !!er, err: er, hasHint: !er && !!(CKC.hint[k]), hint: CKC.hint[k] || '' }; };
+    const cBox = (k, cur, txt) => { const er = cF.tried ? (cErr[k] || '') : ''; return { on: () => coSet({ [k]: !cur }), ac: cur ? 'true' : 'false', bg: on(cur, '#0b7a80', '#fff'), bd: er ? '#d64545' : on(cur, '#0b7a80', '#9fb0b4'), tick: on(cur, 'block', 'none'), a: txt[0], b: txt[1] || '', c: txt[2] || '', u: txt[3] || '#', lab: txt.slice(0, 3).join(''), hasErr: !!er, err: er }; };
+    const cStage = cF.stage === 'pay' ? 2 : (cOkP ? (cOkB ? 2 : 1) : 0);
+    const ck = { cols: one ? '1fr' : 'minmax(0,1.35fr) minmax(0,1fr)', g2: s.narrow ? '1fr' : '1fr 1fr', formOrd: one ? 2 : 1, cartOrd: one ? 1 : 2,
+      form: cF.stage !== 'pay', done: cF.stage === 'pay', showErr: !!cF.tried && !cOkAll,
+      steps: CKC.steps.map((t, i) => ({ t, n: i + 1, done: i < cStage, showN: i >= cStage, bg: i < cStage ? '#2f7f80' : (i === cStage ? '#14262b' : '#e3e8eb'), fg: i <= cStage ? '#fff' : '#5b666b', lc: i <= cStage ? '#14262b' : '#7a8a8f', line: i < CKC.steps.length - 1, lineBg: i < cStage ? '#2f7f80' : '#d6e0e2' })),
+      f1: ['ln', 'fn', 'em', 'ph'].map(cFld), f2: (cF.company ? ['name', 'tax'] : ['name']).concat(['zip', 'city', 'street']).map(cFld), postal: !cSame, f3: ['pname', 'pzip', 'pcity', 'pstreet'].map(cFld),
+      company: cBox('company', !!cF.company, [CKC.company]), same: { ...cBox('same', cSame, [CKC.same]), on: () => coSet({ same: !cSame }) }, boxes: [cBox('aszf', !!cF.aszf, CKC.aszf), cBox('adat', !!cF.adat, CKC.adat)],
+      submit: () => { if (cOkAll) { coSet({ stage: 'pay', tried: true }); setTimeout(go('penztar'), 60); } else { coSet({ tried: true }); setTimeout(go('co-err'), 60); } },
+      back: () => coSet({ stage: '' }), email: cVal('em'),
+      lines: CKC.cart.lines.map(l => ({ a: l[0], b: l[1] })), inc: CKC.cart.inc.map(t => ({ t })), pay: CKC.pay.map(t => ({ t })), how: CKC.how.map((t, i) => ({ t, n: i + 1 })),
+      trust: CKC.trust.map(x => ({ ic: x[0], h: x[1], x: x[2] })), terms: CKC.terms.map(t => ({ t })), secure: CKC.trust[0][1],
+      cardDisp: on(s.ckCard, 'block', 'none'), cardIco: on(s.ckCard, 'remove', 'add'), cardExp: s.ckCard ? 'true' : 'false', cardTog: () => set({ ckCard: !s.ckCard }) };
     const showBar = s.scrolled && !s.barHide;
     const showPill = s.scrolled && s.route < 0 && !s.barHide && !(s.narrow && showBar);
     const scrollRow = (d) => () => { const e = document.getElementById('resRow'); if (e) e.scrollBy({ left: d, behavior: 'smooth' }); };
@@ -536,7 +645,7 @@ class Component extends DCLogic {
       heroSec: go(C.path ? 'utvonal-lepesei' : 'kviz'), heroSecT: C.path ? C.hero.cta2 : C.routes.h,
       fbBd: on(s.feb === G.febIdx, '#f1a246', 'rgba(102,193,195,.5)'), fbSh: on(s.feb === G.febIdx, '0 0 0 1px #f1a246,0 0 48px rgba(241,162,70,.25)', 'none'), wide, narrow: s.narrow, notes: s.notes, prog: s.prog,
       chCols: on(one, 'minmax(0,1fr)', '300px minmax(0,1fr)'), heroCols: on(one, 'minmax(0,1fr)', 'minmax(0,1.15fr) minmax(0,.85fr)'), cardL: on(one, '12px', '-28px'), cardR: on(one, '12px', '28px'), heroImgDisp: on(one, 'none', 'block'), stickyPos: on(one, 'static', 'sticky'),
-      join: go('ar'), goQuiz: go('kviz'), goFeb: go('februar'), goVideo: go('kepzesek'),
+      join: go('penztar'), goQuiz: go('kviz'), goFeb: go('februar'), goVideo: go('kepzesek'),
       showNav: s.scrolled && wide, showBar, showPill, pillBottom: on(showBar, '68px', '16px'), navItems,
       heroBullets: C.hero.bullets.map(t => ({ t })), trust: C.hero.trust.map((t, i) => ({ t: i === 0 ? t.slice(1) : t, star: i === 0 ? '★' : '' })),
       tiles, picked: s.route >= 0, route,
@@ -564,7 +673,7 @@ class Component extends DCLogic {
       offerRows: C.offer.items.map(x => { const dash = x[1].trim() === '–'; return { a: x[0], bb: dash ? '' : x[1], showLbl: s.mid && !dash }; }),
       guar: C.price.g.map(g => ({ h: g[0], x: g[1] })),
       fitY: C.fit.y.map(t => ({ t })), fitN: C.fit.n.map(t => ({ t })),
-      faq, faqLess: !s.faqAll, faqShow: () => set({ faqAll: true }),
+      faq, ck, faqLess: !s.faqAll, faqShow: () => set({ faqAll: true }),
       foot: C.fin.foot.map((t, i) => ({ t, hasIc: i < 2, ic: i === 0 ? 'mail' : 'call' })), footPad: on(showBar, '96px', '36px'),
       toggleNotes: () => set({ notes: !s.notes }), notesBg: on(s.notes, '#f1a246', '#fff'), notesLbl: on(s.notes, 'be', 'ki'), noteBottom: on(showBar, '64px', '16px'), demoBottom: on(showBar, on(showPill, '128px', '72px'), on(showPill, '76px', '16px'))
     };
