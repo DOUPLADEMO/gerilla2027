@@ -1,0 +1,1069 @@
+<link rel="stylesheet" title="" href="https://d1ursyhqs5x9h1.cloudfront.net/sw/mailmaster/css/default-1-flat-left-label.css" type="text/css">
+<link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300&subset=latin,cyrillic-ext,greek-ext,greek,latin-ext,cyrillic' rel='stylesheet' type='text/css'>
+<script type="text/javascript" src="https://d1ursyhqs5x9h1.cloudfront.net/sw/scripts/jquery-4.0.0.min.js"></script>
+<script type="text/javascript" src="https://d1ursyhqs5x9h1.cloudfront.net/sw/scripts/mailmaster-scripts-1.0.js"></script>
+<script type="text/javascript" src="https://d1ursyhqs5x9h1.cloudfront.net/sw/scripts/mmutils-1.2.min.js"></script>
+<script src="https://d1ursyhqs5x9h1.cloudfront.net/sw/scripts/jquery.inputmask.min.5.0.9.js" type="text/javascript"></script>
+<script type="text/javascript">
+	window.addEventListener('load', function () {
+		document.addEventListener('touchstart', {});
+	}, false);
+</script>
+<script type="text/javascript">
+var submitProgress = false;
+	var vatCheck = false;
+var productTaxRates        = '';
+var productTaxRateDefault  = '0';
+var taxRateVat             = '';
+var taxRateBrutto          = '';
+var taxRateVatSum          = '';
+var shippingTaxRates       = '';
+var shippingTaxRateDefault = '0';
+var recaptchaResponse      = '';
+var localTimeZone          = Intl ? Intl.DateTimeFormat().resolvedOptions().timeZone : 'Europe/Budapest';
+var shippingCostVatBySelectedProduct = '';
+var clientBillingCountry   = '137';
+glsPontok                  = '';
+mmjQuery                   = jQuery.noConflict();
+/**
+ * Order DOM Helper Functions
+ * Universal DOM manipulation functions for order forms
+ * - updateProductTotal: Works with both legacy table and modern card product layouts
+ * - updateOrderSummary: Updates order summary elements (ordersum, shippingcost, ordertotal)
+ * - showProductError/hideProductError: Error display handling
+ */
+var OrderDOMHelpers = {
+	/**
+	 * Update product total price
+	 * @param {string} prodId - Product ID
+	 * @param {number} totalPrice - Total price to display
+	 * @param {string} currency - Currency code (HUF, EUR, etc)
+	 * @param {string} formRandomId - Form random ID
+	 * @param {object} prePriceCurrencies - Pre-price currencies object
+	 */
+	updateProductTotal: function(prodId, totalPrice, currency, formRandomId, prePriceCurrencies) {
+		var formattedPrice = this.formatPrice(totalPrice, currency);
+		var currencySymbol = this.getCurrencySymbol(currency, prePriceCurrencies);
+		
+		// Legacy table structure - #brsumprice{prodId}
+		var legacyElement = mmjQuery("#mmform-container" + formRandomId + " #brsumprice" + prodId);
+		if (legacyElement.length) {
+			legacyElement.html(formattedPrice);
+		}
+		
+		// Modern card structure - .product-card .total-price
+		var modernElement = mmjQuery("#mmform-container" + formRandomId + " #productfield-item-" + prodId).find('.total-price');
+		if (modernElement.length) {
+			var preCurrency = prePriceCurrencies && prePriceCurrencies[currency] ? prePriceCurrencies[currency] : '';
+			var postCurrency = preCurrency == '' ? currencySymbol : '';
+			modernElement.html(preCurrency + formattedPrice + postCurrency);
+		}
+	},
+	
+	/**
+	 * Update order summary (ordersum, shippingcost, ordertotal)
+	 * @param {string} type - 'ordersum', 'shippingcost', or 'ordertotal'
+	 * @param {number} amount - Amount to display
+	 * @param {string} currency - Currency code
+	 * @param {string} formRandomId - Form random ID
+	 * @param {object} prePriceCurrencies - Pre-price currencies object
+	 */
+	updateOrderSummary: function(type, amount, currency, formRandomId, prePriceCurrencies) {
+		var formattedPrice = this.formatPrice(amount, currency);
+		
+		// Update the element with ID #type (e.g., #ordersum, #shippingcost, #ordertotal)
+		// The element contains only the number, currency symbols are in the template
+		var element = mmjQuery("#mmform-container" + formRandomId + " #" + type);
+		if (element.length) {
+			element.html(formattedPrice);
+		}
+	},
+	
+	/**
+	 * Show product selection error
+	 * @param {string} formRandomId - Form random ID
+	 */
+	showProductError: function(formRandomId) {
+		var errorContainer = mmjQuery("#mmform-container" + formRandomId + " #producttable-container");
+		
+		// Modern structure - .errors
+		var modernError = errorContainer.find('.errors');
+		if (modernError.length) {
+			modernError.show();
+			return;
+		}
+		
+		// Legacy structure - .error-container
+		var legacyError = errorContainer.find('.error-container');
+		if (legacyError.length) {
+			legacyError.show();
+		}
+	},
+	
+	/**
+	 * Hide product selection error
+	 * @param {string} formRandomId - Form random ID
+	 */
+	hideProductError: function(formRandomId) {
+		mmjQuery("#mmform-container" + formRandomId + " #producttable-container .errors").hide();
+		mmjQuery("#mmform-container" + formRandomId + " #producttable-container .error-container").hide();
+	},
+	
+	/**
+	 * Format price based on currency
+	 * @param {number} price - Price to format
+	 * @param {string} currency - Currency code
+	 * @return {string} Formatted price
+	 */
+	formatPrice: function(price, currency) {
+		if (currency === 'HUF') {
+			return Math.round(price);
+		} else {
+			return parseFloat(price).toFixed(2);
+		}
+	},
+	
+	/**
+	 * Get currency symbol
+	 * @param {string} currency - Currency code
+	 * @param {object} prePriceCurrencies - Pre-price currencies object
+	 * @return {string} Currency symbol
+	 */
+	getCurrencySymbol: function(currency, prePriceCurrencies) {
+		if (prePriceCurrencies && prePriceCurrencies[currency]) {
+			return '';
+		}
+		if (currency === 'HUF') {
+			return ' Ft';
+		}
+		return ' ' + currency;
+	}
+};
+mmjQuery(window).on('load', function() {
+	var parent_url = decodeURIComponent(document.location.hash.replace( /^#/, '' ) ), link;
+	parent_url = parent_url != null && parent_url != '' ? secureString(parent_url) : parent_url;
+	if ((!parent_url || parent_url === '') && window.self === window.top) {
+		parent_url = secureString(window.location.href);
+	}
+	
+	// check facebook cookies
+	var _fbc = mmUtility.getCookie('_fbc');
+	var _fbp = mmUtility.getCookie('_fbp');
+	if (_fbc == undefined || _fbc == null || _fbc == '') {
+		_fbc = decodeURIComponent(("" + (new RegExp('[?|&](_fbc)=' + '([^&;]+?)(&|#|;|$)').exec(parent_url) || [,""])[2]).replace(/\+/g, '%20')) || '';
+	}
+	if (_fbp == undefined || _fbp == null || _fbp == '') {
+		_fbp = decodeURIComponent(("" + (new RegExp('[?|&](_fbp)=' + '([^&;]+?)(&|#|;|$)').exec(parent_url) || [,""])[2]).replace(/\+/g, '%20')) || '';
+	}
+	if (_fbp != null && _fbp != '' || _fbc != null && _fbc != '') {
+		_fbc = _fbc != null && _fbc != '' && _fbc != 'undefined' ? secureString(_fbc) : '';
+		_fbp = _fbp != null && _fbp != '' && _fbp != 'undefined' ? secureString(_fbp) : '';
+		mmjQuery("#mssysform3315541779085903").append('<input type="hidden" name="_fbc" value="">');
+		mmjQuery("#mssysform3315541779085903").append('<input type="hidden" name="_fbp" value="">');
+		mmjQuery('#mssysform3315541779085903 input[name="_fbc"]').val(_fbc);
+		mmjQuery('#mssysform3315541779085903 input[name="_fbp"]').val(_fbp);
+	}
+	var error = false;
+	var emailuniquefail = false;
+	var emailuniquecheck = true;
+	var checkNum = 0;
+	function setHeight(extraHeight) {
+		try {
+			messaging.postMessage({ if_height: parseInt(mmjQuery.getDocHeight())+extraHeight,form_id: 331554}, parent_url, parent );
+			/* Set referer hidden field */
+			if (mmjQuery("#mssysform3315541779085903 input[name='mssys_referer_page']").length == 0) {
+				mmjQuery("#mssysform3315541779085903").append('<input type="hidden" name="mssys_referer_page" value="">');
+			}
+			mmjQuery('#mssysform3315541779085903 input[name="mssys_referer_page"]').val(parent_url);
+		} catch(err) {
+			/* There is no parent window */
+		}
+	};
+	var query = new URLSearchParams(window.location.search);
+	if (query.has('sapipopupformtype') && query.get('sapipopupformtype') == 1) {
+		document.body.classList.add('sapiPopupFormClass');
+	}
+	function scrollParentToView() {
+		try {
+			messaging.postMessage({ scrollIntoView: true }, parent_url, parent );
+		} catch(err) {
+			/* There is no parent window */
+		}
+	};
+	
+    
+    
+			var prevent_multiple_submit_code = Math.floor(Date.now() / 1000) + '' + Math.floor((Math.random() * 9999999999) + 1);
+		mmjQuery("#mssysform3315541779085903 input[name='mssys_submit_params']").val(prevent_multiple_submit_code);
+	
+			checkNufCondLogic('quick');
+		mmjQuery(document).on('change',"#mmform-container1779085903 #ceges_szamlat_kerek" ,function(){
+			checkNufCondLogic('slow');
+		});
+				mmjQuery(document).on('change', "#mmform-container1779085903 .billsamechk, #mmform-container1779085903 .postalsamechk", function(){
+			checkNufCondLogic('slow');
+		});
+			
+	
+	
+		
+	
+				
+	Inputmask.extendDefinitions({
+		'y': {
+			validator: "[0-9+]",
+			cardinality: 1,
+			mask: "9",
+			repeat: true,
+			greedy: false
+		}
+	});
+	mmjQuery("#mmform-container1779085903 input[name^='mssys_phone']").inputmask("y", {
+		placeholder: "",
+		repeat: 20
+	});
+	
+			
+	
+		
+	mmjQuery("input[name='shipping_method']").click(function () {
+		if (mmjQuery(this).attr('cardpayment') == '1') {
+			mmjQuery("#mmform-container1779085903 #online-payment-container").show();
+						mmjQuery("input[name='online_payment_method']").val(mmjQuery(this).attr('paymentmode'));
+					} else {
+			mmjQuery("#mmform-container1779085903 #online-payment-container").hide();
+		}
+	});
+	
+		
+			
+	mmjQuery("#mmform-container1779085903 .submitbutton").click(function (e) {
+		if (mmjQuery('#local-time-zone-input').length === 0) {
+			var localInput   = document.createElement('input');
+			localInput.type  = 'hidden';
+			localInput.id    = 'local-time-zone-input';
+			localInput.name  = 'local-time-zone';
+			localInput.value = localTimeZone;
+			mmjQuery("#mmform-container1779085903").append(localInput);
+		}
+		vatCheck = false;
+		if (mmjQuery(this).attr('id') == 'want_upsell') {
+			mmjQuery("#mssysform3315541779085903 input[name='mssys_want_upsell']").val('1');
+		} else if (mmjQuery(this).attr('id') == 'dont_want_upsell') {
+			mmjQuery("#mssysform3315541779085903 input[name='mssys_want_upsell']").val('0');
+		}
+		mmjQuery("#mssysform3315541779085903").trigger('submit');
+	});
+		if (mmjQuery("#mmform-container1779085903 .postalsamechk").length > 0) {
+		if (mmjQuery("#mmform-container1779085903 .postalsamechk").is(":checked")) {
+			mmjQuery("#mmform-container1779085903 div[id^='containermssys_postal_']").hide();
+		}
+	}
+	mmjQuery("#mmform-container1779085903 .postalsamechk").click(function () {
+		if (mmjQuery(this).prop('checked')) {
+			mmjQuery("#mmform-container1779085903 div[id^='containermssys_postal_']").hide();
+		} else {
+			mmjQuery("#mmform-container1779085903 div[id^='containermssys_postal_']").show();
+		}
+		setHeight(0);
+	});
+	if (mmjQuery("#mmform-container1779085903 .billsamechk").length > 0) {
+		if (mmjQuery("#mmform-container1779085903 .billsamechk").is(":checked")) {
+			mmjQuery("#mmform-container1779085903 div[id^='containermssys_bill_']").hide();
+		}
+	}
+	mmjQuery("#mmform-container1779085903 .billsamechk").click(function () {
+		if (mmjQuery(this).prop('checked')) {
+			mmjQuery("#mmform-container1779085903 div[id^='containermssys_bill_']").hide();
+		} else {
+			mmjQuery("#mmform-container1779085903 div[id^='containermssys_bill_']").show();
+		}
+		setHeight(0);
+	});
+	
+	
+	(function() { // should be wrapped in an anonymous function to prevent full code insert errors
+		var onSubmit = function (event) {
+			if (submitProgress) {
+				event.preventDefault();
+				return false;
+			}
+			error = false;
+			emailuniquefail = false;
+			submitProgress = true;
+			
+			var osm_shipping_method_type =  												mmjQuery("#mmform-container1779085903 input[name='shipping_method']").attr("osm_shipping_methods");
+											
+						mmjQuery("#mmform-container1779085903 .error-container").hide();
+						mmjQuery("#mmform-container1779085903 .error-field").removeClass('error-field');
+			
+			if (mmjQuery("#mmform-container1779085903 .submitbutton img").length == 0) {
+				mmjQuery("#mmform-container1779085903 .submitbutton").not("#dont_want_upsell").html("Feldolgozás...");
+			}
+			if (mmjQuery("#mmform-container1779085903 .postalsamechk").prop('checked') && osm_shipping_method_type != 'pickpackpont' && osm_shipping_method_type != 'shipping_glspont' && osm_shipping_method_type != 'mplpont') {
+				mmjQuery("#mmform-container1779085903 #mssys_postal_company").val(mmjQuery("#mmform-container1779085903 #mssys_bill_company").val());
+				mmjQuery("#mmform-container1779085903 #mssys_postal_country").val(mmjQuery("#mmform-container1779085903 #mssys_bill_country option:selected").val());
+				mmjQuery("#mmform-container1779085903 #mssys_postal_zip").val(mmjQuery("#mmform-container1779085903 #mssys_bill_zip").val());
+				mmjQuery("#mmform-container1779085903 #mssys_postal_city").val(mmjQuery("#mmform-container1779085903 #mssys_bill_city").val());
+				mmjQuery("#mmform-container1779085903 #mssys_postal_address").val(mmjQuery("#mmform-container1779085903 #mssys_bill_address").val());
+				mmjQuery("#mmform-container1779085903 #mssys_postal_state").val(mmjQuery("#mmform-container1779085903 #mssys_bill_state").val());
+			}
+			if (mmjQuery("#mmform-container1779085903 .billsamechk").prop('checked')) {
+				if (osm_shipping_method_type == 'pickpackpont' || osm_shipping_method_type == 'shipping_glspont' || osm_shipping_method_type == 'mplpont' && (mmjQuery("#mmform-container1779085903 #mssys_lastname").val() != '' || mmjQuery("#mmform-container1779085903 #mssys_firstname").val() != '')) {
+					mmjQuery("#mmform-container1779085903 #mssys_bill_company").val(mmjQuery("#mmform-container1779085903 #mssys_lastname").val() + ' ' + mmjQuery("#mmform-container1779085903 #mssys_firstname").val());
+				} else {
+					mmjQuery("#mmform-container1779085903 #mssys_bill_company").val(mmjQuery("#mmform-container1779085903 #mssys_postal_company").val());
+				}
+				mmjQuery("#mmform-container1779085903 #mssys_bill_country").val(mmjQuery("#mmform-container1779085903 #mssys_postal_country option:selected").val());
+				mmjQuery("#mmform-container1779085903 #mssys_bill_zip").val(mmjQuery("#mmform-container1779085903 #mssys_postal_zip").val());
+				mmjQuery("#mmform-container1779085903 #mssys_bill_city").val(mmjQuery("#mmform-container1779085903 #mssys_postal_city").val());
+				mmjQuery("#mmform-container1779085903 #mssys_bill_address").val(mmjQuery("#mmform-container1779085903 #mssys_postal_address").val());
+				mmjQuery("#mmform-container1779085903 #mssys_bill_state").val(mmjQuery("#mmform-container1779085903 #mssys_postal_state").val());
+			}
+			mmjQuery('input[type="file"]').each(function(){
+				var errormsg = '';
+				if (!mmjQuery(this).is(':hidden') && !checkExtension(mmjQuery(this).val())) {
+					errormsg = "A feltöltendő fájl kiterjesztése nem engedélyezett.";
+					error = true;
+					mmjQuery(this).focus();
+				}
+				if (errormsg != '') {
+					alert(errormsg);
+				}
+			});
+						if (!emailuniquecheck) {
+				if (mmjQuery("#mmform-container1779085903 #containeremail input[name='email']").val() != '') {
+					mmjQuery.ajax({
+					type: "GET",
+					url: "https://sw-api.salesautopilot.com/api/check-email-uniqueness-json.php",
+					data: {nl_id:'114739',ns_id:'331554',token:'xyVGqaF8R25Wsh3pN1zt2tOR5L7Amyr6iOs6SnbjNjqCfJLg8y1779085791',email:mmjQuery("#mmform-container1779085903 input[name='email']").val()},
+				cache: false,
+				dataType: "jsonp",
+				jsonp: 'jsonp_callback',
+				success: function(msg){
+					/*mmjQuery("input[name='form_submit']").removeAttr("disabled");*/
+						if (msg.response == '1') {
+														mmjQuery("#mmform-container1779085903 #containeremail .error-container").show().html('Ezzel az email címmel már feliratkozott korábban!');
+														
+							mmjQuery("#mmform-container1779085903 .submitbutton").removeClass('mm-submit-disabled');
+							mmjQuery("#mmform-container1779085903 .submitbutton").html("TOV&Aacute;BB A FIZET&Eacute;SHEZ!");
+							emailuniquefail = true;
+							submitProgress = false;
+							mmjQuery("#mmform-container1779085903 input[name='email']").focus();
+						} else {
+							if (!error) {
+								emailuniquecheck = true;
+								emailuniquefail = false;
+								submitProgress = false;
+								mmjQuery("#mssysform3315541779085903").trigger("submit");
+																mmjQuery("#mmform-container1779085903 #containeremail .error-container").hide();
+																
+							} else {
+								emailuniquecheck = false;
+								//mmjQuery("#mmform-container1779085903 input[name='email']").focus();
+							}
+						}
+					}
+					});
+					event.preventDefault();
+				}
+			}
+			if (emailuniquefail) {
+								mmjQuery("#mmform-container1779085903 #containeremail .error-container").show();
+								mmjQuery("#mmform-container1779085903 input[name='email']").addClass('error-field');
+				
+				error = true;
+			}
+			
+			
+						if (!checkMail(mmjQuery("#mmform-container1779085903 input[name='email']").val()) && mmjQuery("#mmform-container1779085903 input[name='email']").is(":visible")) {
+								mmjQuery("#mmform-container1779085903 #containeremail .error-container").show();
+								mmjQuery("#mmform-container1779085903 input[name='email']").addClass('error-field').focus();
+				
+				error = true;
+			}
+			
+			
+			
+																					if(mmjQuery("#mssysform3315541779085903 input[name='mssys_want_upsell']").val() == 1 || mmjQuery("#mssysform3315541779085903 input[name='mssys_want_upsell']").val() == undefined){
+						}
+																														
+					var tmp_input_val = mmjQuery("#mmform-container1779085903 #containermssys_lastname input[type='text'],"+
+							"#mmform-container1779085903 #containermssys_lastname [type='hidden'],"+
+							"#mmform-container1779085903 #containermssys_lastname [type='email'],"+
+							"#mmform-container1779085903 #containermssys_lastname [type='url'],"+
+							"#mmform-container1779085903 #containermssys_lastname [type='number'],"+
+							"#mmform-container1779085903 #containermssys_lastname [type='password'],"+
+							"#mmform-container1779085903 #containermssys_lastname [type='tel']").val();
+					if (mmjQuery("#mmform-container1779085903 #containermssys_lastname").is(":visible") && (tmp_input_val == '' || tmp_input_val == '0000-00-00' || tmp_input_val == '0000.00.00' || tmp_input_val == '00/00/0000')) {
+												mmjQuery("#mmform-container1779085903 #containermssys_lastname .error-container").show();
+						
+													mmjQuery("#mmform-container1779085903 #containermssys_lastname input").addClass('error-field').focus();
+												
+						error = true;
+					}
+					
+																										
+					var tmp_input_val = mmjQuery("#mmform-container1779085903 #containermssys_firstname input[type='text'],"+
+							"#mmform-container1779085903 #containermssys_firstname [type='hidden'],"+
+							"#mmform-container1779085903 #containermssys_firstname [type='email'],"+
+							"#mmform-container1779085903 #containermssys_firstname [type='url'],"+
+							"#mmform-container1779085903 #containermssys_firstname [type='number'],"+
+							"#mmform-container1779085903 #containermssys_firstname [type='password'],"+
+							"#mmform-container1779085903 #containermssys_firstname [type='tel']").val();
+					if (mmjQuery("#mmform-container1779085903 #containermssys_firstname").is(":visible") && (tmp_input_val == '' || tmp_input_val == '0000-00-00' || tmp_input_val == '0000.00.00' || tmp_input_val == '00/00/0000')) {
+												mmjQuery("#mmform-container1779085903 #containermssys_firstname .error-container").show();
+						
+													mmjQuery("#mmform-container1779085903 #containermssys_firstname input").addClass('error-field').focus();
+												
+						error = true;
+					}
+					
+																										
+					var tmp_input_val = mmjQuery("#mmform-container1779085903 #containeremail input[type='text'],"+
+							"#mmform-container1779085903 #containeremail [type='hidden'],"+
+							"#mmform-container1779085903 #containeremail [type='email'],"+
+							"#mmform-container1779085903 #containeremail [type='url'],"+
+							"#mmform-container1779085903 #containeremail [type='number'],"+
+							"#mmform-container1779085903 #containeremail [type='password'],"+
+							"#mmform-container1779085903 #containeremail [type='tel']").val();
+					if (mmjQuery("#mmform-container1779085903 #containeremail").is(":visible") && (tmp_input_val == '' || tmp_input_val == '0000-00-00' || tmp_input_val == '0000.00.00' || tmp_input_val == '00/00/0000')) {
+												mmjQuery("#mmform-container1779085903 #containeremail .error-container").show();
+						
+													mmjQuery("#mmform-container1779085903 #containeremail input").addClass('error-field').focus();
+												
+						error = true;
+					}
+					
+																																	
+					var tmp_input_val = mmjQuery("#mmform-container1779085903 #containermssys_phone input[type='text'],"+
+							"#mmform-container1779085903 #containermssys_phone [type='hidden'],"+
+							"#mmform-container1779085903 #containermssys_phone [type='email'],"+
+							"#mmform-container1779085903 #containermssys_phone [type='url'],"+
+							"#mmform-container1779085903 #containermssys_phone [type='number'],"+
+							"#mmform-container1779085903 #containermssys_phone [type='password'],"+
+							"#mmform-container1779085903 #containermssys_phone [type='tel']").val();
+					if (mmjQuery("#mmform-container1779085903 #containermssys_phone").is(":visible") && (tmp_input_val == '' || tmp_input_val == '0000-00-00' || tmp_input_val == '0000.00.00' || tmp_input_val == '00/00/0000')) {
+												mmjQuery("#mmform-container1779085903 #containermssys_phone .error-container").show();
+						
+													mmjQuery("#mmform-container1779085903 #containermssys_phone input").addClass('error-field').focus();
+												
+						error = true;
+					}
+					
+																																								
+					var tmp_input_val = mmjQuery("#mmform-container1779085903 #containermssys_vat_number input[type='text'],"+
+							"#mmform-container1779085903 #containermssys_vat_number [type='hidden'],"+
+							"#mmform-container1779085903 #containermssys_vat_number [type='email'],"+
+							"#mmform-container1779085903 #containermssys_vat_number [type='url'],"+
+							"#mmform-container1779085903 #containermssys_vat_number [type='number'],"+
+							"#mmform-container1779085903 #containermssys_vat_number [type='password'],"+
+							"#mmform-container1779085903 #containermssys_vat_number [type='tel']").val();
+					if (mmjQuery("#mmform-container1779085903 #containermssys_vat_number").is(":visible") && (tmp_input_val == '' || tmp_input_val == '0000-00-00' || tmp_input_val == '0000.00.00' || tmp_input_val == '00/00/0000')) {
+												mmjQuery("#mmform-container1779085903 #containermssys_vat_number .error-container").show();
+						
+													mmjQuery("#mmform-container1779085903 #containermssys_vat_number input").addClass('error-field').focus();
+												
+						error = true;
+					}
+					
+																										
+					var tmp_input_val = mmjQuery("#mmform-container1779085903 #containermssys_bill_company input[type='text'],"+
+							"#mmform-container1779085903 #containermssys_bill_company [type='hidden'],"+
+							"#mmform-container1779085903 #containermssys_bill_company [type='email'],"+
+							"#mmform-container1779085903 #containermssys_bill_company [type='url'],"+
+							"#mmform-container1779085903 #containermssys_bill_company [type='number'],"+
+							"#mmform-container1779085903 #containermssys_bill_company [type='password'],"+
+							"#mmform-container1779085903 #containermssys_bill_company [type='tel']").val();
+					if (mmjQuery("#mmform-container1779085903 #containermssys_bill_company").is(":visible") && (tmp_input_val == '' || tmp_input_val == '0000-00-00' || tmp_input_val == '0000.00.00' || tmp_input_val == '00/00/0000')) {
+												mmjQuery("#mmform-container1779085903 #containermssys_bill_company .error-container").show();
+						
+													mmjQuery("#mmform-container1779085903 #containermssys_bill_company input").addClass('error-field').focus();
+												
+						error = true;
+					}
+					
+																										
+					var tmp_input_val = mmjQuery("#mmform-container1779085903 #containermssys_bill_zip input[type='text'],"+
+							"#mmform-container1779085903 #containermssys_bill_zip [type='hidden'],"+
+							"#mmform-container1779085903 #containermssys_bill_zip [type='email'],"+
+							"#mmform-container1779085903 #containermssys_bill_zip [type='url'],"+
+							"#mmform-container1779085903 #containermssys_bill_zip [type='number'],"+
+							"#mmform-container1779085903 #containermssys_bill_zip [type='password'],"+
+							"#mmform-container1779085903 #containermssys_bill_zip [type='tel']").val();
+					if (mmjQuery("#mmform-container1779085903 #containermssys_bill_zip").is(":visible") && (tmp_input_val == '' || tmp_input_val == '0000-00-00' || tmp_input_val == '0000.00.00' || tmp_input_val == '00/00/0000')) {
+												mmjQuery("#mmform-container1779085903 #containermssys_bill_zip .error-container").show();
+						
+													mmjQuery("#mmform-container1779085903 #containermssys_bill_zip input").addClass('error-field').focus();
+												
+						error = true;
+					}
+					
+																										
+					var tmp_input_val = mmjQuery("#mmform-container1779085903 #containermssys_bill_city input[type='text'],"+
+							"#mmform-container1779085903 #containermssys_bill_city [type='hidden'],"+
+							"#mmform-container1779085903 #containermssys_bill_city [type='email'],"+
+							"#mmform-container1779085903 #containermssys_bill_city [type='url'],"+
+							"#mmform-container1779085903 #containermssys_bill_city [type='number'],"+
+							"#mmform-container1779085903 #containermssys_bill_city [type='password'],"+
+							"#mmform-container1779085903 #containermssys_bill_city [type='tel']").val();
+					if (mmjQuery("#mmform-container1779085903 #containermssys_bill_city").is(":visible") && (tmp_input_val == '' || tmp_input_val == '0000-00-00' || tmp_input_val == '0000.00.00' || tmp_input_val == '00/00/0000')) {
+												mmjQuery("#mmform-container1779085903 #containermssys_bill_city .error-container").show();
+						
+													mmjQuery("#mmform-container1779085903 #containermssys_bill_city input").addClass('error-field').focus();
+												
+						error = true;
+					}
+					
+																										
+					var tmp_input_val = mmjQuery("#mmform-container1779085903 #containermssys_bill_address input[type='text'],"+
+							"#mmform-container1779085903 #containermssys_bill_address [type='hidden'],"+
+							"#mmform-container1779085903 #containermssys_bill_address [type='email'],"+
+							"#mmform-container1779085903 #containermssys_bill_address [type='url'],"+
+							"#mmform-container1779085903 #containermssys_bill_address [type='number'],"+
+							"#mmform-container1779085903 #containermssys_bill_address [type='password'],"+
+							"#mmform-container1779085903 #containermssys_bill_address [type='tel']").val();
+					if (mmjQuery("#mmform-container1779085903 #containermssys_bill_address").is(":visible") && (tmp_input_val == '' || tmp_input_val == '0000-00-00' || tmp_input_val == '0000.00.00' || tmp_input_val == '00/00/0000')) {
+												mmjQuery("#mmform-container1779085903 #containermssys_bill_address .error-container").show();
+						
+													mmjQuery("#mmform-container1779085903 #containermssys_bill_address input").addClass('error-field').focus();
+												
+						error = true;
+					}
+					
+																																																						
+					if (mmjQuery("#mmform-container1779085903 #containeraszf_elfogadas").is(":visible") && !mmjQuery("#mmform-container1779085903 #containeraszf_elfogadas input[type='checkbox']").prop('checked')) {
+												mmjQuery("#mmform-container1779085903 #containeraszf_elfogadas .error-container").show();
+												mmjQuery("#mmform-container1779085903 #containeraszf_elfogadas input[type='checkbox']:first").focus();
+						
+						error = true;
+					}
+					
+																										
+					if (mmjQuery("#mmform-container1779085903 #containeradatkezelesi_nyilatkozat_elfogadas").is(":visible") && !mmjQuery("#mmform-container1779085903 #containeradatkezelesi_nyilatkozat_elfogadas input[type='checkbox']").prop('checked')) {
+												mmjQuery("#mmform-container1779085903 #containeradatkezelesi_nyilatkozat_elfogadas .error-container").show();
+												mmjQuery("#mmform-container1779085903 #containeradatkezelesi_nyilatkozat_elfogadas input[type='checkbox']:first").focus();
+						
+						error = true;
+					}
+					
+															
+			
+			setHeight(0);
+			if (error) {
+				submitProgress = false;
+				mmjQuery("#mmform-container1779085903 .submitbutton").removeClass('mm-submit-disabled');
+				if (mmjQuery("#mmform-container1779085903 .submitbutton img").length == 0) {
+					mmjQuery("#mmform-container1779085903 .submitbutton").not("#want_upsell, #dont_want_upsell").html("TOV&Aacute;BB A FIZET&Eacute;SHEZ!");
+					mmjQuery("#mmform-container1779085903 .submitbutton#want_upsell").html("");
+				}
+				return false;
+			} else {
+				
+								messaging.postMessage({setmmcookie:1}, parent_url, parent );
+				return true;
+			}
+		};
+		mmjQuery("#mssysform3315541779085903").submit(onSubmit);
+	})();
+function unTickRadioAndCheckboxFields(baseSelector) {
+	mmjQuery(baseSelector + " input").each(function() {
+		mmjQuery(this).attr('checked', false);
+	});
+	mmjQuery(baseSelector + " .checkbox-checked").each(function() {
+		mmjQuery(this).removeClass('checkbox-checked');
+	});
+	mmjQuery(baseSelector + " .radio-selected").each(function() {
+		mmjQuery(this).removeClass('radio-selected').addClass('radio-label');
+	});
+}
+function checkNufCondLogic(hideMode) {
+		var numTrueValues = 0;
+		var numFalseValues = 0;
+		var selectedValue = '';
+		
+																																																			
+				numTrueValues = 0;
+				numFalseValues = 0;
+				
+									
+											
+						if (mmjQuery("#mmform-container1779085903 #ceges_szamlat_kerek").is(":checked")) {
+							numTrueValues = numTrueValues + 1;
+						} else {
+							numFalseValues = numFalseValues + 1;
+						}
+						
+									
+				
+				
+									
+					if(numTrueValues > 0) {
+						
+													
+							mmjQuery("#mmform-container1779085903 #containermssys_vat_number").slideDown(function () {setHeight(0);});
+							
+												
+					} else {
+						
+													
+							if (hideMode == 'quick') {
+								mmjQuery("#mmform-container1779085903 #containermssys_vat_number").css('display','none');
+							} else {
+								mmjQuery("#mmform-container1779085903 #containermssys_vat_number").css('display','none');
+								setHeight(0);
+							}
+							
+																			
+					}
+					
+																																																																	
+		if (mmjQuery("#mmform-container1779085903 .postalsamechk").length > 0) {
+			if (mmjQuery("#mmform-container1779085903 .postalsamechk").is(":checked")) {
+				mmjQuery("#mmform-container1779085903 div[id^='containermssys_postal_']").hide();
+			}
+		}
+		if (mmjQuery("#mmform-container1779085903 .billsamechk").length > 0) {
+			if (mmjQuery("#mmform-container1779085903 .billsamechk").is(":checked")) {
+				mmjQuery("#mmform-container1779085903 div[id^='containermssys_bill_']").hide();
+			}
+		}
+		
+		
+		}
+													mmjQuery("#mmform-container1779085903 #shippingcost").html("0");
+													  mmjQuery("#mmform-container1779085903 #ordertotal").html(Math.round(parseFloat(24950) + parseFloat(0)));
+								
+	mmjQuery("#mmform-container1779085903 .prodqty, .shippingmethodradio,.prodchk,input[name='prod_id'],select[name='mssys_bill_country']").change(function () {
+		var couponPartSum = 0;
+		var discountSum = 0;
+		var discountSumVat = 0;
+		var shippingCostVat = 0;
+		var hasAssignedCouponProduct = true;
+		var sum = '';
+		var all_brutto_sum = 0;
+		var all_brutto_sum_without_shipping = 0;
+		shippingCostVatBySelectedProduct = '';
+				if (mmjQuery(this).hasClass("prodchk") && mmjQuery('label[for="' + mmjQuery(this).attr("id") + '"]').hasClass("hideProductSelect")) {
+			return false;
+		}
+		
+								var prodId = 2442457;
+		var prod_brutto_price = 24950;
+		var prod_vat_sum = 0;
+		
+		if (productTaxRates != '') {
+			changeTaxRate(prodId,mmjQuery("select[name='mssys_bill_country'] option:selected").val());
+			prod_vat_percent = taxRateVat;
+			prod_brutto_price = taxRateBrutto;
+			prod_vat_sum = taxRateVatSum;
+		}
+		
+		var sum = prod_brutto_price;
+		var vatsum = prod_vat_sum;
+		mmjQuery("#mmform-container1779085903 #ordertotal").html(sum);
+		mmjQuery("#mmform-container1779085903 #ordervattotal").html(vatsum);
+		mmjQuery("#mmform-container1779085903 #ordergrosstotal").html(sum+vatsum);
+																		var prodId = 2442457;
+					var prod_vat_percent = 0;
+					var prod_brutto_price = 24950;
+					
+					if (productTaxRates != '') {
+						changeTaxRate(prodId,mmjQuery("select[name='mssys_bill_country'] option:selected").val());
+						prod_vat_percent = taxRateVat;
+						prod_brutto_price = taxRateBrutto;
+					}
+					
+										partSum = Math.round(prod_brutto_price);
+															var nettoPartSum = partSum / (1 + (parseFloat(prod_vat_percent) / 100));
+					var partSumVat = partSum - nettoPartSum;
+																		if (typeof couponData1779085903 != 'undefined' && partSum > 0) {
+    var vatPercent = mmjQuery("#mmform-container1779085903 #brunitprice" + prodId).attr('vat_percent');
+    if (couponData1779085903.co_vat_type == 1) {
+        vatPercent = couponData1779085903.co_vat;
+    }
+	if (couponCategories.length > 1) {
+	   var prodcat_id_list = mmjQuery("#mmform-container1779085903 #brunitprice" + prodId).attr('prodcat_id_list');
+       var prodcat_id_array = prodcat_id_list.split(',');
+       var num_equal_prodcat = 0;
+       mmjQuery.each(prodcat_id_array, function(key,val) {
+            if (couponCategories.indexOf(',' + val + ',') > '-1') {
+              num_equal_prodcat++;
+            }
+	   });
+		if (num_equal_prodcat == 0) {
+		    hasAssignedCouponProduct = false;
+        } else {
+            hasAssignedCouponProduct = true;
+			couponPartSum = parseFloat(couponPartSum) + parseFloat(partSum);
+			if (couponData1779085903.co_type == 1) {
+				discountSum += partSum * (couponData1779085903.co_amount/100);
+				discountSumVat += partSumVat * (couponData1779085903.co_amount/100);
+			} else if (couponData1779085903.co_type == 2 && discountSum == 0) {
+				
+														discountSum = parseInt(couponData1779085903.co_amount) * (1 + (parseInt(vatPercent) / 100));
+												} else if (couponData1779085903.co_type == 3 && discountSum == 0) {
+				
+									discountSum = parseInt(couponData1779085903.co_amount);
+							}
+		}
+	} else if (couponProducts.length > 1) {
+		if (couponProducts.indexOf(',' +  prodId + ',') == '-1') {
+			hasAssignedCouponProduct = false;
+		} else {
+		    hasAssignedCouponProduct = true;
+		    couponPartSum = parseFloat(couponPartSum) + parseFloat(partSum);
+			if (couponData1779085903.co_type == 1) {
+				discountSum += partSum * (couponData1779085903.co_amount/100);
+				discountSumVat += partSumVat * (couponData1779085903.co_amount/100);
+			} else if (couponData1779085903.co_type == 2 && discountSum == 0) {
+														discountSum = parseFloat(parseFloat(couponData1779085903.co_amount) * (1 + (parseFloat(vatPercent) / 100))).toFixed();
+												} else if (couponData1779085903.co_type == 3 && discountSum == 0) {
+									discountSum = parseInt(couponData1779085903.co_amount);
+							}
+		}
+	} else {
+	    hasAssignedCouponProduct = true;
+		couponPartSum = parseFloat(couponPartSum) + parseFloat(partSum);
+		if (couponData1779085903.co_type == 1) {
+			discountSum += partSum * (couponData1779085903.co_amount/100);
+			discountSumVat += partSumVat * (couponData1779085903.co_amount/100);
+		} else if (couponData1779085903.co_type == 2 && discountSum == 0) {
+											discountSum = parseFloat(parseFloat(couponData1779085903.co_amount) * (1 + (parseInt(vatPercent) / 100))).toFixed();
+									} else if (couponData1779085903.co_type == 3 && discountSum == 0) {
+							discountSum = parseInt(couponData1779085903.co_amount);
+					}
+	}
+}
+							
+									
+				if (clientBillingCountry == '137' && shippingCostVatBySelectedProduct > 0) {
+					var osmShippingCostVat = shippingCostVatBySelectedProduct;
+				} else {
+					var osmShippingCostVat = "0";
+					if (shippingTaxRates != '') {
+						osmShippingCostVat = shippingTaxRateDefault;
+						if (shippingTaxRates[108426]['country'][mmjQuery("select[name='mssys_bill_country'] option:selected").val()] !== undefined) {
+							osmShippingCostVat = shippingTaxRates[108426]['country'][mmjQuery("select[name='mssys_bill_country'] option:selected").val()];
+						}
+					}
+				}
+				
+														
+					if (shippingTaxRates != '' || shippingCostVatBySelectedProduct > 0) {
+						var shippingCost = Math.round(parseFloat(0.00) * (1 + (parseFloat(osmShippingCostVat) / 100)));
+						var freeShippingLimit = Math.round(parseFloat(0) * (1 + (parseFloat(osmShippingCostVat) / 100)));
+					} else {
+						var shippingCost = Math.round(0);
+						var freeShippingLimit = Math.round(0);
+					}
+					
+																if (shippingCost == '' || shippingCost == 'undefined' || shippingCost == null || isNaN(shippingCost)) {shippingCost = 0;}
+		if (shippingCostVat == '' || shippingCostVat == 'undefined' || shippingCostVat == null || isNaN(shippingCostVat)) {shippingCostVat = 0;}
+		if (freeShippingLimit > 0 && (sum + all_brutto_sum_without_shipping) > freeShippingLimit) {
+			if (all_brutto_sum > 0) {
+				all_brutto_sum = all_brutto_sum_without_shipping;
+			}
+			shippingCost = 0;
+			shippingCostVat = 0;
+		}
+							sum = Math.round(sum);
+	vatsum = Math.round(parseFloat(vatsum));
+		// Update order summary (ordersum, shippingcost, ordertotal)
+	OrderDOMHelpers.updateOrderSummary('ordersum', sum, 'HUF', '1779085903', {'USD': '$','EUR': '&euro;','GBP': '&pound;',});
+			OrderDOMHelpers.updateOrderSummary('shippingcost', shippingCost, 'HUF', '1779085903', {'USD': '$','EUR': '&euro;','GBP': '&pound;',});
+		OrderDOMHelpers.updateOrderSummary('ordertotal', Math.round(parseFloat(sum - discountSum) + parseFloat(shippingCost)), 'HUF', '1779085903', {'USD': '$','EUR': '&euro;','GBP': '&pound;',});
+		mmjQuery("#mmform-container1779085903 input[name='mssys_brutto_price_calc']").val(Math.round(parseFloat(sum - discountSum) + parseFloat(shippingCost))).change();
+								setHeight(0);
+	});
+	
+																																																										mmjQuery('#mssys-character-encoding').val('utf-8');
+	mmjQuery("#mmform-container1779085903 .prodqty,#mmform-container1779085903 .shippingmethodradio,#mmform-container1779085903 .prodchk,#mmform-container1779085903 input[name='prod_id']").trigger('change');
+		setHeight(0);setTimeout(function(){setHeight(0)},1000);
+		mmUtility.saveUtmParams();
+	
+	});
+mmjQuery.getDocHeight = function(){
+	return Math.max(
+		mmjQuery(document).height(),
+		mmjQuery(window).height(),
+		/* For opera: */
+		document.documentElement.clientHeight
+	);
+};
+function mmNumberFormat(number, decimals, dec_point, thousands_sep) {
+	var n = number, c = isNaN(decimals = Math.abs(decimals)) ? 2 : decimals;
+	var d = dec_point == undefined ? "," : dec_point;
+	var t = thousands_sep == undefined ? "." : thousands_sep, s = n < 0 ? "-" : "";
+	var i = parseInt(n = Math.abs(+n || 0).toFixed(c)) + "", j = (j = i.length) > 3 ? j % 3 : 0;
+	return s + (j ? i.substr(0, j) + t : "") + i.substr(j).replace(/(\d{3})(?=\d)/g, "$1" + t) + (c ? d + Math.abs(n - i).toFixed(c).slice(2) : "");
+}
+function isNumber(n) {
+  return !isNaN(parseFloat(n)) && isFinite(n);
+}
+function setPostalFieldsReadonly(makeCompanyReadonly) {
+	mmjQuery("#mmform-container1779085903 input[name='mssys_postal_zip']").attr('readonly','readonly');
+	mmjQuery("#mmform-container1779085903 input[name='mssys_postal_city']").attr('readonly','readonly');
+	mmjQuery("#mmform-container1779085903 input[name='mssys_postal_address']").attr('readonly','readonly');
+	if (makeCompanyReadonly) {
+        mmjQuery("#mmform-container1779085903 input[name='mssys_postal_company']").attr('readonly', 'readonly');
+    }
+}
+function toggleShippingMethods(formRandomId, methodToShow) {
+    const methods = [
+        `#showfoxpost${formRandomId}`,
+        `#showexpressone${formRandomId}`,
+        `#showpacketapont${formRandomId}`,
+        `#showpostapont${formRandomId}`,
+        `#showglspont${formRandomId}`,
+        `#pickpackpont${formRandomId}`
+    ];
+    methods.forEach(method => {
+        mmjQuery(method).hide();
+    });
+    if (methodToShow) {
+        mmjQuery(`#${methodToShow}${formRandomId}`).show();
+    }
+}
+mmjQuery(document).on('change', 'input[name="shipping_method"]', function() {
+	let shippingMethod = mmjQuery("#mmform-container1779085903 input[name='shipping_method']:checked").attr("osm_shipping_methods");
+	});
+function secureString(str) {
+	return str.replace(/<script(.*?)>/gi, "&lt;script$1&gt;").replace(/\x3C\/script>/gi, "&lt;/scr" + "ipt&gt;");
+}
+</script>
+<form action="https://t.gerillamentorklub.hu/t/sub" method="post" enctype="multipart/form-data" id="mssysform3315541779085903" class="mssysform mssysnsid331554" target="_top" lang="hu">
+<input name="nl_id" type="hidden" value="114739">
+<input name="ns_id" type="hidden" value="331554">
+<input type="hidden" name="character-encoding" id="mssys-character-encoding" value="">
+<input type="hidden" name="online_payment_method" value="payu"><div id="mmform-container1779085903" class="mmform-container">
+	<fieldset class="titlepart">
+		<h2></h2>
+		<div class="form-desc"><p><strong>Kérlek töltsd ki az űrlapot a Gerilla Mentor Klub tagság megrendeléséhez!</strong></p>
+</div>
+	</fieldset>
+	<fieldset class="datafields">
+		<input type="hidden" name="mssys_submit_params" value="" />
+	<input type="hidden" name="mssys_brutto_price_calc" value="">
+					<input type="hidden" name="prod_id" value="2442457">
+			<div id="producttable-container" class="mmblock-container">
+				<table id="producttable" style="width:100% !important;" cellpadding="0" cellspacing="0" border="0">		<tr class="productfield-item last-product" id="productfield-item-2442457">
+		<td valign="top">
+			<p>Gerilla Mentor Klub tagság (24.950 Ft/hó)</p>
+					</td>
+		<td align="right" width="100" valign="top"><span id="brunitprice2442457" to_be_shipped="0" prodcat_id="309195" prodcat_id_list="98488,117495,309195" vat_percent="0" prod_netto_price="24950.0000">24 950</span>&nbsp;Ft</td>
+	</tr>
+	</table>
+				</table>
+			<div class="error-container">Legalább egy terméket rendelnie kell!</div>
+			</div>
+							<input type="hidden" name="shipping_method" value="108426" osm_shipping_methods="" cardpayment="1">
+	<input type="hidden" name="shipping_vatpercent" id="shipping_vatpercent" value="0">
+														<div class="ordertotalcontainer">
+		<div style="float:left;">Bruttó végösszeg: </div>
+		<div style="float:right;width: 100px;text-align:right;" class="ordertotalvalue"><span id="ordertotal">0</span>&nbsp;Ft</div>
+		<div style="clear:both;"></div>
+	</div>
+				<div style="margin: 15px 0px;">
+		<div><a href="http://simplepartner.hu/PaymentService/Fizetesi_tajekoztato.pdf" target="_blank"><img src="https://d1ursyhqs5x9h1.cloudfront.net/sw/images/bankcard_logo_with_simple_logo_390x50.png" title="OTP Simple info" alt="Simple info" style="max-width:100%;height:auto;"></a></div>
+	</div>
+			 	
+<div id="containertextbox1600152547599" class="formrowcontainer">
+						<p><br />
+<span style="font-size:20px;"><strong>1. LÉPÉS: Személyes adatok</strong></span></p>
+	            	<div class="fieldcontainer">
+        						            	</div>
+    	<div style="clear: both;"></div>
+        				</div>
+<div style="clear: both;"></div>
+<div id="containermssys_lastname" class="formrowcontainer">
+						<label for="mssys_lastname" class="formlabel" >Vezetéknév</label>
+	            	<div class="fieldcontainer">
+        				<input id="mssys_lastname" name="mssys_lastname" type="text" value="" >
+		            	</div>
+    	<div style="clear: both;"></div>
+        			<div class="error-container">Kérjük, ezt a mezőt is legyen szíves kitölteni!</div>
+			</div>
+<div style="clear: both;"></div>
+<div id="containermssys_firstname" class="formrowcontainer">
+						<label for="mssys_firstname" class="formlabel" >Keresztnév</label>
+	            	<div class="fieldcontainer">
+        				<input id="mssys_firstname" name="mssys_firstname" type="text" value="" >
+		            	</div>
+    	<div style="clear: both;"></div>
+        			<div class="error-container">Kérjük, ezt a mezőt is legyen szíves kitölteni!</div>
+			</div>
+<div style="clear: both;"></div>
+<div id="containeremail" class="formrowcontainer">
+						<label for="email" class="formlabel" >E-mail cím</label>
+	            	<div class="fieldcontainer">
+        				<input id="email" name="email" type="email" value="">
+		            	</div>
+    	<div style="clear: both;"></div>
+        			<div class="error-container">Kérjük, ezt a mezőt is legyen szíves kitölteni!</div>
+			</div>
+<div style="clear: both;"></div>
+<div id="containertextbox1742461638830" class="formrowcontainer">
+						<p id="plus-error-message">Kérlek, ne használj "+" jelet az email címben.</p>
+	            	<div class="fieldcontainer">
+        						            	</div>
+    	<div style="clear: both;"></div>
+        				</div>
+<div style="clear: both;"></div>
+<div id="containermssys_phone" class="formrowcontainer">
+						<label for="mssys_phone" class="formlabel" >Telefonszám</label>
+	            	<div class="fieldcontainer">
+        						<input id="mssys_phone" name="mssys_phone" type="tel" value="">
+				            	</div>
+    	<div style="clear: both;"></div>
+        			<div class="error-container">Kérjük, ezt a mezőt is legyen szíves kitölteni!</div>
+			</div>
+<div style="clear: both;"></div>
+<div id="containertextbox1600156198417" class="formrowcontainer">
+						<p><br />
+<span style="font-size:20px;"><strong>2. LÉPÉS: Számlázási adatok</strong></span></p>
+	            	<div class="fieldcontainer">
+        						            	</div>
+    	<div style="clear: both;"></div>
+        				</div>
+<div style="clear: both;"></div>
+<div id="containerceges_szamlat_kerek" class="formrowcontainer">
+			<input type="checkbox" id="ceges_szamlat_kerek" name="ceges_szamlat_kerek"    > <label for="ceges_szamlat_kerek" class="checkbox-formlabel" style="display:inline;">Céges számlát kérek</label>	<div class="error-container">Kérjük, ezt a mezőt is legyen szíves kitölteni!</div>		</div>
+<div style="clear: both;"></div>
+<div id="containermssys_vat_number" class="formrowcontainer">
+						<label for="mssys_vat_number" class="formlabel" >Adószám</label>
+	            	<div class="fieldcontainer">
+        				<input id="mssys_vat_number" name="mssys_vat_number" type="text" value="" >
+		            	</div>
+    	<div style="clear: both;"></div>
+        			<div class="error-container">Kérjük, ezt a mezőt is legyen szíves kitölteni!</div>
+			</div>
+<div style="clear: both;"></div>
+<div id="containermssys_bill_company" class="formrowcontainer">
+						<label for="mssys_bill_company" class="formlabel" >Név/cégnév</label>
+	            	<div class="fieldcontainer">
+        				<input id="mssys_bill_company" name="mssys_bill_company" type="text" autocomplete="organization" value="">
+				            	</div>
+    	<div style="clear: both;"></div>
+        			<div class="error-container">Kérjük, ezt a mezőt is legyen szíves kitölteni!</div>
+			</div>
+<div style="clear: both;"></div>
+<div id="containermssys_bill_zip" class="formrowcontainer">
+						<label for="mssys_bill_zip" class="formlabel" >Irányítószám</label>
+	            	<div class="fieldcontainer">
+        				<input id="mssys_bill_zip" name="mssys_bill_zip" type="text" value="" >
+		            	</div>
+    	<div style="clear: both;"></div>
+        			<div class="error-container">Kérjük, ezt a mezőt is legyen szíves kitölteni!</div>
+			</div>
+<div style="clear: both;"></div>
+<div id="containermssys_bill_city" class="formrowcontainer">
+						<label for="mssys_bill_city" class="formlabel" >Város</label>
+	            	<div class="fieldcontainer">
+        				<input id="mssys_bill_city" name="mssys_bill_city" type="text" value="" >
+		            	</div>
+    	<div style="clear: both;"></div>
+        			<div class="error-container">Kérjük, ezt a mezőt is legyen szíves kitölteni!</div>
+			</div>
+<div style="clear: both;"></div>
+<div id="containermssys_bill_address" class="formrowcontainer">
+						<label for="mssys_bill_address" class="formlabel" >Utca, házszám</label>
+	            	<div class="fieldcontainer">
+        				<input id="mssys_bill_address" name="mssys_bill_address" type="text" value="" >
+		            	</div>
+    	<div style="clear: both;"></div>
+        			<div class="error-container">Kérjük, ezt a mezőt is legyen szíves kitölteni!</div>
+			</div>
+<div style="clear: both;"></div>
+<div id="containerpostalsamechk1600156747265" class="formrowcontainer">
+			<input type="checkbox" id="postalsamechk1600156747265" name="postalsamechk1600156747265"  class="postalsamechk" checked  > <label for="postalsamechk1600156747265" class="checkbox-formlabel" style="display:inline;">Postázási és számlázási adatok megegyeznek</label>	<div class="error-container">Kérjük, ezt a mezőt is legyen szíves kitölteni!</div>		</div>
+<div style="clear: both;"></div>
+<div id="containermssys_postal_zip" class="formrowcontainer">
+						<label for="mssys_postal_zip" class="formlabel" >Irányítószám (postázási)</label>
+	            	<div class="fieldcontainer">
+        				<input id="mssys_postal_zip" name="mssys_postal_zip" type="text" value="" >
+		            	</div>
+    	<div style="clear: both;"></div>
+        				</div>
+<div style="clear: both;"></div>
+<div id="containermssys_postal_city" class="formrowcontainer">
+						<label for="mssys_postal_city" class="formlabel" >Város (postázási)</label>
+	            	<div class="fieldcontainer">
+        				<input id="mssys_postal_city" name="mssys_postal_city" type="text" value="" >
+		            	</div>
+    	<div style="clear: both;"></div>
+        				</div>
+<div style="clear: both;"></div>
+<div id="containermssys_postal_address" class="formrowcontainer">
+						<label for="mssys_postal_address" class="formlabel" >Utca, házszám (postázási)</label>
+	            	<div class="fieldcontainer">
+        				<input id="mssys_postal_address" name="mssys_postal_address" type="text" value="" >
+		            	</div>
+    	<div style="clear: both;"></div>
+        				</div>
+<div style="clear: both;"></div>
+<div id="containeraszf_elfogadas" class="formrowcontainer">
+			<input type="checkbox" id="aszf_elfogadas" name="aszf_elfogadas"    > <label for="aszf_elfogadas" class="checkbox-formlabel" style="display:inline;">Megértettem és elfogadom az <a href="https://gerillamentorklub.hu/aszf/" target="_blank" rel="noopener">ÁSZF</a>-et.</label>	<div class="error-container">Kérjük, ezt a mezőt is legyen szíves bejelölni!</div>		</div>
+<div style="clear: both;"></div>
+<div id="containeradatkezelesi_nyilatkozat_elfogadas" class="formrowcontainer">
+			<input type="checkbox" id="adatkezelesi_nyilatkozat_elfogadas" name="adatkezelesi_nyilatkozat_elfogadas"    > <label for="adatkezelesi_nyilatkozat_elfogadas" class="checkbox-formlabel" style="display:inline;">Megértettem és elfogadom az <a href="https://gerillamentorklub.hu/adatvedelmi-nyilatkozat/" target="_blank" rel="noopener">adatkezelési nyilatkozatot</a>.</label>	<div class="error-container">Kérjük, ezt a mezőt is legyen szíves bejelölni!</div>		</div>
+<div style="clear: both;"></div>
+<style>
+.ui-autocomplete-loading {
+	background: white url("https://d1ursyhqs5x9h1.cloudfront.net/sw/css/images/ui-anim_basic_16x16.gif") right center no-repeat !important;
+}
+.belowsubmitcontainer-upsell {
+	margin-bottom:15px;
+}
+.below-submit-item {
+	margin-top:15px;
+}
+.checkbox-formlabel > p {
+	margin:0px;
+	padding:0px;
+}
+</style>
+	</fieldset>
+	<fieldset class="submitpart">
+		<div class="submitcontainer">
+			<button type="button" class="submitbutton">TOVÁBB A FIZETÉSHEZ!</button>
+		</div>
+        <div class="belowsubmitcontainer"></div>
+	</fieldset>
+</div>
+</form><!-- SAPI_FORM_CUSTOM_CODE_HEAD_START --><style>
+#braintree-paymentinfo-container h2{
+display:none !important;
+}
+.submitbutton{
+background: #1a7b7b !important;
+cursor: pointer;
+}
+.labelek{
+font-size: 20px !Important;
+    color: #202020!important;
+font-weight: bold;
+    text-shadow: none!important;
+}
+</style><style>
+#plus-error-message {
+display:none;
+color:red;
+}
+</style><!-- SAPI_FORM_CUSTOM_CODE_HEAD_END --><!-- SAPI_FORM_CUSTOM_CODE_FOOTER_START -->
+<!-- + törlés kezdete -->
+<script>
+    mmjQuery(document).ready(function () {
+        mmjQuery('#email').on('input', function () {
+            let emailValue = mmjQuery(this).val();
+            let newEmailValue = emailValue.replace(/\+/g, '');
+            if (emailValue !== newEmailValue) {
+                mmjQuery('#plus-error-message').show();
+                mmjQuery(this).val(newEmailValue); 
+            } else {
+                mmjQuery('#plus-error-message').hide();
+            }
+        });
+    });
+</script>
+<!-- + törlés vége --><!-- SAPI_FORM_CUSTOM_CODE_FOOTER_END -->

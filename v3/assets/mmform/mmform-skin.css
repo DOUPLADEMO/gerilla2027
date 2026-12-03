@@ -1,0 +1,36 @@
+/* GMK pénztár – a SalesAutopilot-űrlap a pénztároldal dizájnjára hangolva. Csak a #gmk-mmform-on belül hat. */
+#gmk-mmform{font:500 15px/1.45 Poppins,sans-serif;color:#2b302f}
+#gmk-mmform .gmk-hide{display:none!important}
+#gmk-mmform .gmk-mm-loading{padding:40px 0;text-align:center;color:#5b666b}
+#gmk-mmform .gmk-mm-loading a{color:#2f7f80;font-weight:700}
+#gmk-mmform form,#gmk-mmform .mmform-container,#gmk-mmform fieldset{border:0!important;margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;width:auto!important;max-width:none!important;min-width:0!important;float:none!important;font-family:Poppins,sans-serif!important}
+#gmk-mmform fieldset.datafields{display:grid!important;grid-template-columns:1fr 1fr;gap:14px 16px;align-items:start}
+@media (max-width:620px){#gmk-mmform fieldset.datafields{grid-template-columns:1fr}}
+#gmk-mmform fieldset.datafields>*{grid-column:1/-1;min-width:0}
+#gmk-mmform fieldset.datafields>.gmk-half{grid-column:auto}
+#gmk-mmform fieldset.datafields>div[style*="clear"],#gmk-mmform fieldset.datafields>style{display:none!important}
+#gmk-mmform .formrowcontainer{margin:0!important;padding:0!important;float:none!important;width:auto!important;background:none!important;border:0!important;box-shadow:none!important}
+#gmk-mmform .formrowcontainer>div[style*="clear"]{display:none}
+#gmk-mmform .gmk-step{margin-top:14px!important}
+#gmk-mmform .gmk-step:first-of-type{margin-top:0!important}
+#gmk-mmform .gmk-step-h{display:flex;align-items:center;gap:12px;margin:0;font:800 18px Poppins,sans-serif;color:#14262b}
+#gmk-mmform .gmk-step-h span{width:30px;height:30px;border-radius:50%;background:#14262b;color:#fff;display:flex;align-items:center;justify-content:center;font:800 14px Poppins,sans-serif;flex:none}
+#gmk-mmform #plus-error-message{margin:0;color:#c0392b;font:600 13px Poppins,sans-serif}
+#gmk-mmform label.formlabel{display:block!important;float:none!important;width:auto!important;text-align:left!important;font:600 14px Poppins,sans-serif!important;margin:0 0 6px!important;padding:0!important;color:#2b302f!important;text-shadow:none!important;line-height:1.3!important}
+#gmk-mmform .fieldcontainer{float:none!important;width:auto!important;margin:0!important;padding:0!important}
+#gmk-mmform input[type="text"],#gmk-mmform input[type="email"],#gmk-mmform input[type="tel"]{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;border:1.5px solid #c9d3d6!important;border-radius:12px!important;padding:12px 14px!important;min-height:48px!important;height:auto!important;margin:0!important;font:500 16px Poppins,sans-serif!important;color:#2b302f!important;background:#fff!important;box-shadow:none!important;outline:0}
+#gmk-mmform input[type="text"]:focus,#gmk-mmform input[type="email"]:focus,#gmk-mmform input[type="tel"]:focus{border-color:#0b7a80!important;box-shadow:0 0 0 3px rgba(11,122,128,.15)!important}
+#gmk-mmform input::placeholder{color:#8a979b}
+#gmk-mmform input.error-field{border-color:#d64545!important;background:#fff8f8!important}
+#gmk-mmform .error-container{color:#c0392b!important;font:600 13px Poppins,sans-serif!important;margin:6px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#gmk-mmform .gmk-check{display:flex!important;flex-wrap:wrap;align-items:center;gap:0 12px;padding:4px 0!important}
+#gmk-mmform .gmk-check>.error-container{flex-basis:100%;margin-left:34px!important}
+#gmk-mmform input[type="checkbox"]{width:22px!important;height:22px!important;margin:0!important;accent-color:#0b7a80;cursor:pointer;flex:none}
+#gmk-mmform label.checkbox-formlabel{font:600 15px/1.45 Poppins,sans-serif!important;color:#2b302f!important;cursor:pointer;flex:1;min-width:0;text-shadow:none!important}
+#gmk-mmform label.checkbox-formlabel a{color:#2f7f80!important;font-weight:700;text-decoration:underline}
+#gmk-mmform #containeraszf_elfogadas{border-top:1px solid #e3e8eb!important;padding-top:16px!important;margin-top:6px!important}
+#gmk-mmform fieldset.submitpart{margin-top:18px!important}
+#gmk-mmform .submitcontainer{margin:0!important;padding:0!important;text-align:center}
+#gmk-mmform .submitbutton{width:100%!important;display:inline-flex!important;align-items:center;justify-content:center;gap:10px;min-height:58px;height:auto!important;border:0!important;border-radius:14px!important;padding:18px 20px!important;background:linear-gradient(135deg,#12908d,#0b7a80)!important;color:#fff!important;font:700 16px/1.25 Poppins,sans-serif!important;text-transform:uppercase;letter-spacing:0!important;text-shadow:none!important;box-shadow:0 8px 24px rgba(11,122,128,.3)!important;cursor:pointer;margin:0!important}
+#gmk-mmform .submitbutton:hover{filter:brightness(1.12)}
+#gmk-mmform .submitbutton::before{content:'lock';font-family:'Material Symbols Rounded';font-size:20px;line-height:1;font-weight:400;font-variation-settings:'FILL' 1,'wght' 500;text-transform:none;-webkit-font-smoothing:antialiased}
