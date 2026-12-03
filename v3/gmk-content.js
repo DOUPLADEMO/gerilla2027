@@ -208,6 +208,7 @@ co: { kick: "Pénztár", h: "Töltsd ki az űrlapot, és csatlakozz a Gerilla Me
     lines: [["Havi tagdíj (teljes ár)", "50 000 Ft"], ["Csatlakozási kedvezmény", "−25 050 Ft"]], totL: "Ma fizetendő (bruttó)", tot: "24 950 Ft",
     next: "Utána havonta 24 950 Ft, automatikus levonással ugyanarról a kártyáról. A lemondás a következő levonás előtt érvényes.",
     inc: ["Minden élő tréning és többhetes képzés", "226 videós oktatóanyag, új anyagok havonta", "Angol és német A1–C1 szinteken", "Álláskeresési modul, kéthetente élő konzultáció"] },
+  routes: { adatelemzes: ["Adatelemzési útvonal", "Februári csoport · Excelből Power BI-ig, kb. 3 hónap alatt"], projektmenedzsment: ["Projektmenedzsment-útvonal", "Februári csoport · a projektvezetéstől a szakosodásig, kb. 3 hónap alatt"], ai: ["AI a mindennapi munkában útvonal", "Februári csoport · az első prompttól a saját AI-asszisztensig, kb. 16 hét alatt"] }, routeIn: "Benne a tagdíjban", routeFree: "0 Ft",
   s1: "Személyes adatok", s2: "Számlázási adatok",
   f: { ln: ["Vezetéknév", "pl. Kovács", "family-name", "text"], fn: ["Keresztnév", "pl. Anna", "given-name", "text"], em: ["E-mail cím", "pl. anna.kovacs@gmail.com", "email", "email"], ph: ["Telefonszám", "pl. +36 30 123 4567", "tel", "tel"],
     tax: ["Adószám", "12345678-1-42", "off", "text"], name: ["Név / cégnév", "Számlán szereplő név", "name", "text"], zip: ["Irányítószám", "pl. 1094", "postal-code", "text"], city: ["Város", "pl. Budapest", "address-level2", "text"], street: ["Utca, házszám", "pl. Márton utca 37.", "street-address", "text"],
