@@ -11,11 +11,10 @@ hero: {
 },
 nav: ["Útvonalak|utvonalak", "Képzések|kepzesek", "Eredmények|eredmenyek", "Ár|ar", "GYIK|gyik"],
 stories3: [
-  { n: "Somogyi Zsigmond", ok: false, m: "SZ", big: "+66% fizetés", x: "Somogyi Zsigmond zenész végzettségű adminisztrátorból lett üzleti elemző." },
+  { n: "S. Zsigmond", ok: false, m: "SZ", big: "+66% fizetés", x: "S. Zsigmond zenész végzettségű adminisztrátorból lett üzleti elemző." },
   { n: "M. Csilla", ok: true, m: "MC", big: "Dupla nettó fizetés", x: "M. Csilla 8 év sales után adatelemzési képzésekkel lett Sales Business Analyst, az addigi nettó fizetése duplájáért." },
   { n: "Illés", ok: true, m: "I", big: "4 pályázatból 4 behívás", x: "Illés 56 évesen a Gerilla önéletrajzzal 4 pályázatból 4 behívást és egy folyamatmérnöki állást kapott." },
-  { n: "Adrienn", ok: true, m: "A", big: "Napi 2–3 interjú gyes után", x: "Adrienn külföldről hazatérve Power BI-t tanult a Klubban, és egy multinál német nyelvű beszerző lett." },
-  { n: "Pálócziné Vitányi Alexandra", ok: false, m: "PA", big: "Dupla nettó fizetés", x: "Pálócziné Vitányi Alexandra két kisgyerek mellett adatelemzési képzések után lett adatelemző egy amerikai cégnél." }],
+  { n: "Adrienn", ok: true, m: "A", big: "Napi 2–3 interjú gyes után", x: "Adrienn külföldről hazatérve Power BI-t tanult a Klubban, és egy multinál német nyelvű beszerző lett." }],
 pain: { ic: ['search_off', 'hourglass_top', 'trending_flat', 'smart_toy', 'explore', 'description'], h: "Ismerős valamelyik helyzet? Nem vagy egyedül.", items: [
   { t: "Csend a pályázataidra.", x: "Egy átlagos hirdetésre ma 300–500 jelentkezés érkezik, és a HR-es 5–8 másodpercet szán egy önéletrajzra." },
   { t: "„Ehhez már öreg vagyok.”", x: "40–50 fölött úgy érzed, a fiatalabbakat választják, pedig a pályázatod mutat idősebbnek, nem te." },
@@ -127,7 +126,7 @@ why: { h: "Miért nem egy újabb tanfolyam?", cols: ["", "Egyedi tanfolyam", "Ny
 reviews: { url: "https://www.google.com/search?sa=X&sca_esv=66df0cea068f4c14&rlz=1C5CHFA_enHU975HU975&sxsrf=ANbL-n6tvkZ9TLesA89DojAsa8HJkm1mng:1776328472066&q=Gerilla+Mentor+Klub+V%C3%A9lem%C3%A9nyek&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxI2MjM2sjQxMzU2NDMwMjI1Mzc22MDI-IpRwT21KDMnJ1HBNzWvJL9IwTunNEkh7PDKnNTcwyvzKlOzF7ESVAIACKekC2AAAAA&rldimm=2632946531602256730&hl=hu-HU&ved=2ahUKEwjGx9Oc-_GTAxUz0wIHHUpgKWsQ9fQKegQIRRAG&cshid=1776328476876242&biw=1440&bih=686&dpr=2&udm=1#lkt=LocalPoiReviews&sv=CAESzQEKuQEStgEKd0FKaVQ0dEtUZl9qejMzeEs4UG5XVU1ZYXRMOG43eVZyVU5WV0RoM2lxcW43YmJDRENOanFCTjYzemxZbHE1SkZ6dEJCUzBVakdQdlBDWEFrbXFFcWl0ZmFjVDliS2xyd2ZXT3UtSkhZdEVsYWk0eUtHa191b09REhc0QnV0YXFMVENfZUw3TllQczkyN3VBYxoiQURzcjlmUTFrX1NEajVONFF2YW5EUDNsSWNRU3YtdzBlURIEODA1MRoBMyoAMAA4AUAAGAAggb38pQU6AEoCEAE", avg: "4,9", count: "közel 600" },
 res: { h: "Tagjaink eredményei", samples: [["[Keresztnév], 25","Pályakezdőből → [új pozíció]","„[Egy mondat a tag saját szavaival]”"],["[Keresztnév], 35","Gyes után → [új pozíció]","„[Egy mondat a tag saját szavaival]”"],["[Keresztnév], 45","[Régi szakma] → [új pozíció]","„[Egy mondat a tag saját szavaival]”"]], filt: ["Összes", "Adatelemzés", "Két lépcsős váltás", "SAP", "50 fölött", "Gyes után", "Nyelv", "Bértárgyalás"], full: "Teljes történet",
   s: [
-  { ok: false, t: "Adatelemzés", n: "Somogyi Zsigmond", w: "30 éves, zenész végzettségű adminisztrátor", big: "66%-os fizetésemelés, zenészből üzleti elemző", x: "Power BI, SQL, Power Apps és Excel képzések után üzleti elemzőként helyezkedett el, 66%-kal magasabb fizetéssel. Az SQL-t két hónappal korábban kezdte tanulni." },
+  { ok: false, t: "Adatelemzés", n: "S. Zsigmond", w: "30 éves, zenész végzettségű adminisztrátor", big: "66%-os fizetésemelés, zenészből üzleti elemző", x: "Power BI, SQL, Power Apps és Excel képzések után üzleti elemzőként helyezkedett el, 66%-kal magasabb fizetéssel. Az SQL-t két hónappal korábban kezdte tanulni." },
   { t: "Adatelemzés", n: "", w: "Excel és Power BI képzések után", big: "+51% béremelés Excel és Power BI után", x: "Excel és Power BI képzések után +51% béremelés." },
   { t: "Bértárgyalás", n: "", w: "a Mentor Klub módszerével", big: "22 nap alatt új állás, +30% fizetés", x: "A Mentor Klub módszerével 22 nap alatt új állás, +30% fizetés, +56%-kal több interjúmeghívás." },
   { t: "Bértárgyalás", n: "", w: "25 év munkaviszony után váltott", big: "Pontosan a kért bért kapta", x: "A Gerilla módszerrel készült fel; pontosan azt a bruttó bért kapta, amit kért, 10 percre az otthonától." },
@@ -138,7 +137,6 @@ res: { h: "Tagjaink eredményei", samples: [["[Keresztnév], 25","Pályakezdőb�
   { t: "SAP", n: "Dániel", w: "közel 40 évesen operatív menedzserből", big: "Két SAP-tanácsadó cégtől is ajánlatot kapott", x: "A Mentor Klub SAP MM képzése megerősítette az irányt, Gerilla önéletrajzzal két SAP-tanácsadó cégtől kapott ajánlatot." },
   { t: "50 fölött", n: "Illés", w: "56 évesen, 20 év lean-tapasztalattal", big: "50 fölött: 4 pályázatból 4 behívás", x: "A régi önéletrajzával 25 pályázatból egy behívást sem kapott, a Gerilla önéletrajzzal 4 pályázatból 4 behívást és egy folyamatmérnöki állást." },
   { t: "50 fölött", n: "Zsuzsa", w: "60 évesen, egyik napról a másikra elbocsátva", big: "60 évesen három hónap alatt új ajánlat", x: "Klubtagként három hónap alatt a szakmáján belül kapott ajánlatot." },
-  { ok: false, t: "50 fölött", n: "Baukó Zoltán", w: "62 évesen Németországban", big: "62 évesen háromszor annyi behívás", x: "Közel 400 eredménytelen pályázat után a Gerilla módszerrel megháromszorozódtak a behívásai, és a harmadik hónapban elhelyezkedett." },
   { ok: false, t: "Gyes után", n: "Joób Réka", w: "ötgyermekes anyaként 10 év gyes után", big: "10 év gyes után vissza a szakmába", x: "Az interjúfelkészítő anyagokkal visszatért a szakmájába, építészmérnöki állásba." },
   { t: "Gyes után", n: "Adrienn", w: "külföldről hazatérve", big: "Gyes után két hét alatt napi 2–3 interjú", x: "Power BI-t tanult a Klubban, két hét alatt napi 2–3 interjúja volt, végül egy multinál német nyelvű beszerző lett." },
   { t: "Nyelv", n: "Nándor", w: "Bécsben", big: "Bécsben 15 interjú, 3 ajánlat", x: "Bakos Zita német képzése és az álláskeresési modul segítségével 15 interjúig és 3 ajánlatig jutott." },
@@ -175,7 +173,7 @@ qual: { h: "Szakmát szereznél, államilag elismert bizonyítvánnyal?", p: "A 
 faq: { h: "Gyakori kérdések", more: "További kérdések", items: [
   ["Nincs időm munka és család mellett. Érdemes belevágni?", "Igen. Az élő órák munka után vannak, és minden felvételről visszanézhető. Heti 2–3 óra már elég az elinduláshoz; a nyelvtanuláshoz napi 30 perc."],
   ["Még csak most kezdem a pályám. Nem korai ez nekem?", "Nem. Pályakezdőként a legnagyobb hátrányod, hogy nincs mit felmutatnod a diplomán kívül. Itt pont ezt pótolod: gyakorlati képzésekkel és olyan tanúsítványokkal, amiket beírhatsz az önéletrajzodba. Minél korábban kezded, annál kevesebb évet töltesz olyan munkában, amit nem szeretsz."],
-  ["Elmúltam 45. Nem késő?", "Nem. A cégeknek most a tapasztalt szakemberekre van szükségük, akik a meglévő tudásukra építik az AI-t. Megtanítjuk, hogyan legyen a CV-d „kortalan”, hogy eljuss az interjúig. Tagjaink 54, 56, 60 és 62 évesen is új állást találtak, a történetüket a Tagjaink eredményei részben olvashatod."],
+  ["Elmúltam 45. Nem késő?", "Nem. A cégeknek most a tapasztalt szakemberekre van szükségük, akik a meglévő tudásukra építik az AI-t. Megtanítjuk, hogyan legyen a CV-d „kortalan”, hogy eljuss az interjúig. Tagjaink 54, 56 és 60 évesen is új állást találtak, a történetüket a Tagjaink eredményei részben olvashatod."],
   ["Nincs diplomám vagy nyelvvizsgám. Van esélyem?", "Van. A munkáltatók egyre inkább azt nézik, mit tudsz. Az egyik tagunk lean specialista mérnökként dolgozik gyógypedagógus diplomával. Egy másik tagunk 13 év raktári munka után előbb beszerző, majd termelési kontroller lett, közben 50 Mentor Klub-tanúsítványt szerzett."],
   ["Nem vagyok „tech-es”. Az AI-képzések nekem is valók?", "Igen. Az alapozó képzések a nulláról indulnak, programozói tudás nem kell."],
   ["Túl sok a képzés, nem tudom, hol kezdjem.", "Válaszd ki az útvonaladat a „Négy útvonal” részben, vagy kérdezz a csoportos konzultáción; segítünk összeállítani az első lépéseket."],
@@ -206,8 +204,7 @@ fin: { h: "Ugrás előtt kell felvenni az ejtőernyőt", p: "Több interjú, job
       sub2: "Élő órákon munka után, egy csoporttal együtt haladva, vagy felvételről, amikor neked jó.",
       bullets: ["Órákig tartó kézi riportgyártás helyett automatikusan frissülő dashboardokat készítesz.", "A végére lesz egy saját Power BI- vagy Excel-dashboardod, amit 10 perc alatt bemutatsz a vezetődnek vagy egy állásinterjún.", "Az Excel, a Power BI és a friss tanúsítványaid a CV-d elejére és a LinkedIn-profilodra kerülnek."] },
     stories3: [
-      { n: "Somogyi Zsigmond", ok: false, m: "SZ", big: "+66% fizetés", x: "Somogyi Zsigmond zenész végzettségű adminisztrátorból lett üzleti elemző (Power BI, SQL, Excel)." },
-      { n: "Pálócziné Vitányi Alexandra", ok: false, m: "PA", big: "Dupla nettó fizetés", x: "Pálócziné Vitányi Alexandra két kisgyerek mellett adatelemzési képzések után lett adatelemző egy amerikai cégnél." },
+      { n: "S. Zsigmond", ok: false, m: "SZ", big: "+66% fizetés", x: "S. Zsigmond zenész végzettségű adminisztrátorból lett üzleti elemző (Power BI, SQL, Excel)." },
       { n: "", ok: true, m: "", big: "+51% béremelés", x: "Tagunk Excel és Power BI képzések után." },
       { n: "M. Csilla", ok: true, m: "MC", big: "Dupla nettó fizetés", x: "M. Csilla 8 év sales után Data Analyst és Power BI képzésekkel lett Sales Business Analyst." },
       { n: "Szurdi Tamás", ok: true, m: "SZT", big: "54 évesen SQL-fejlesztő", x: "Szurdi Tamás beszélt angol nélkül SQL, Python és Power BI képzések után lett SQL-fejlesztő." }],
@@ -257,7 +254,7 @@ fin: { h: "Ugrás előtt kell felvenni az ejtőernyőt", p: "Több interjú, job
       bullets: ["Az első hetekben már a saját feladataidra írsz működő promptokat, és felépíted a saját prompt-könyvtáradat.", "Megtanulod ellenőrizni az AI válaszait, felismered a határait, és tudod, milyen adatot nem adhatsz át neki.", "A végére lesz egy saját AI-munkafüzeted: kipróbált promptok, előtte–utána összevetés a saját számaiddal és egy részben AI-ra bízott munkafolyamat."] },
     stories3: [
       { n: "Baráth András", ok: true, m: "BA", big: "„Nem fejlesztő, mégis egy hónap alatt…”", x: "A kajakegyesületünk új elnöke egy hónap alatt új weboldalt, 150 fős tagsági rendszert és évkönyvet rakott össze AI-jal, pedig nem fejlesztő." },
-      { n: "Somogyi Zsigmond", ok: false, m: "SZ", big: "+66% fizetés", x: "Somogyi Zsigmond (adatelemzés, Power Apps)." },
+      { n: "S. Zsigmond", ok: false, m: "SZ", big: "+66% fizetés", x: "S. Zsigmond (adatelemzés, Power Apps)." },
       { n: "", ok: false, m: "", big: "Helyőrző · AI-tag története", x: "AI-t a napi munkájában használó tag története." }],
     pain: { ic: ['content_copy', 'record_voice_over', 'code_off', 'campaign', 'shield'], items: [
       { t: "Napi órák mennek el ugyanarra.", x: "Másolás, beillesztés, e-mailek válogatása, táblázatok frissítése: munka, amit egy gép is elvégezhetne." },

@@ -14,8 +14,7 @@ stories3: [
   { n: "S. Zsigmond", ok: true, m: "SZ", big: "+66% fizetés", x: "S. Zsigmond 30 évesen, zenész végzettségű értékesítőként néhány hónap alatt lett üzleti elemző." },
   { n: "M. Csilla", ok: true, m: "MC", big: "Dupla nettó fizetés", x: "M. Csilla 8 év sales után adatelemzési képzésekkel lett Sales Business Analyst, az addigi nettó fizetése duplájáért." },
   { n: "Illés", ok: true, m: "I", big: "4 pályázatból 4 behívás", x: "Illés 56 évesen a Gerilla önéletrajzzal 4 pályázatból 4 behívást és egy folyamatmérnöki állást kapott." },
-  { n: "Adrienn", ok: true, m: "A", big: "Napi 2–3 interjú gyes után", x: "Adrienn külföldről hazatérve Power BI-t tanult a Klubban, és egy multinál német nyelvű beszerző lett." },
-  { n: "Pálócziné Vitányi Alexandra", ok: false, m: "PA", big: "Dupla nettó fizetés", x: "Pálócziné Vitányi Alexandra két kisgyerek mellett adatelemzési képzések után lett adatelemző egy amerikai cégnél." }],
+  { n: "Adrienn", ok: true, m: "A", big: "Napi 2–3 interjú gyes után", x: "Adrienn külföldről hazatérve Power BI-t tanult a Klubban, és egy multinál német nyelvű beszerző lett." }],
 pain: { ic: ['search_off', 'hourglass_top', 'trending_flat', 'smart_toy', 'explore', 'description'], h: "Ismerős valamelyik helyzet? Nem vagy egyedül.", items: [
   { t: "Csend a pályázataidra.", x: "Egy átlagos hirdetésre ma 300–500 jelentkezés érkezik, és a HR-es 5–8 másodpercet szán egy önéletrajzra." },
   { t: "„Ehhez már öreg vagyok.”", x: "40–50 fölött úgy érzed, a fiatalabbakat választják, pedig a pályázatod mutat idősebbnek, nem te." },
@@ -142,7 +141,6 @@ res: { h: "Tagjaink eredményei", samples: [["[Keresztnév], 25","Pályakezdőb�
   { t: "SAP", n: "Dániel", w: "közel 40 évesen operatív menedzserből", big: "Két SAP-tanácsadó cégtől is ajánlatot kapott", x: "A Mentor Klub SAP MM képzése megerősítette az irányt, Gerilla önéletrajzzal két SAP-tanácsadó cégtől kapott ajánlatot." },
   { t: "50 fölött", n: "Illés", w: "56 évesen, 20 év lean-tapasztalattal", big: "50 fölött: 4 pályázatból 4 behívás", x: "A régi önéletrajzával 25 pályázatból egy behívást sem kapott, a Gerilla önéletrajzzal 4 pályázatból 4 behívást és egy folyamatmérnöki állást." },
   { t: "50 fölött", n: "Zsuzsa", w: "60 évesen, egyik napról a másikra elbocsátva", big: "60 évesen három hónap alatt új ajánlat", x: "Klubtagként három hónap alatt a szakmáján belül kapott ajánlatot." },
-  { ok: false, t: "50 fölött", n: "Baukó Zoltán", w: "62 évesen Németországban", big: "62 évesen háromszor annyi behívás", x: "Közel 400 eredménytelen pályázat után a Gerilla módszerrel megháromszorozódtak a behívásai, és a harmadik hónapban elhelyezkedett." },
   { t: "Gyes után", n: "Réka", w: "ötgyermekes anyaként 10 év gyes után", big: "10 év gyes után vissza a szakmába", x: "Az interjúfelkészítő anyagokkal visszatért a szakmájába, építészmérnöki állásba." },
   { ok: true, ref: "R066", t: "Gyes után", n: "Anikó", w: "15 év után keresett újra állást", big: "15 év után álomcég ajánlata", x: "„A tanácsaitoknak köszönhetően tudtam készíteni egy ütős CV-t… kb. 15 éve nem kerestem már állást. Pénteken kaptam egy állásajánlatot, ráadásul annál a cégnél, ahová nagyon vágytam!… bízni magamban, hogy GYES után sem érek kevesebbet.”" },
   { t: "Gyes után", n: "Adrienn", w: "külföldről hazatérve", big: "Gyes után két hét alatt napi 2–3 interjú", x: "Power BI-t tanult a Klubban, két hét alatt napi 2–3 interjúja volt, végül egy multinál német nyelvű beszerző lett." },
@@ -213,7 +211,6 @@ fin: { h: "Ugrás előtt kell felvenni az ejtőernyőt", p: "Több interjú, job
       bullets: ["Órákig tartó kézi riportgyártás helyett automatikusan frissülő dashboardokat készítesz.", "A végére lesz egy saját Power BI- vagy Excel-dashboardod, amit 10 perc alatt bemutatsz a vezetődnek vagy egy állásinterjún.", "Az Excel, a Power BI és a friss tanúsítványaid a CV-d elejére és a LinkedIn-profilodra kerülnek."] },
     stories3: [
       { n: "S. Zsigmond", ok: true, m: "SZ", big: "+66% fizetés", x: "S. Zsigmond zenész végzettségű értékesítőként néhány hónap alatt lett üzleti elemző (Power BI, SQL, Power Apps, Excel)." },
-      { n: "Pálócziné Vitányi Alexandra", ok: false, m: "PA", big: "Dupla nettó fizetés", x: "Pálócziné Vitányi Alexandra két kisgyerek mellett adatelemzési képzések után lett adatelemző egy amerikai cégnél." },
       { n: "", ok: true, m: "", big: "+51% béremelés", x: "Tagunk Excel és Power BI képzések után." },
       { n: "M. Csilla", ok: true, m: "MC", big: "Dupla nettó fizetés", x: "M. Csilla 8 év sales után Data Analyst és Power BI képzésekkel lett Sales Business Analyst." }],
     pain: { ic: ['table_chart', 'grid_on', 'bar_chart', 'visibility_off', 'person_off', 'workspace_premium'], items: [
