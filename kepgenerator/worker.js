@@ -6,7 +6,7 @@
 //
 // Változók (Cloudflare → Worker → Settings → Variables and Secrets):
 //   GEMINI_API_KEY   (Secret)  Google AI Studio kulcs
-//   PASSWORD         (Secret)  gmkkep-2027
+//   PASSWORD         (Secret)  az eszköz jelszava
 //   MODEL            (Text, opcionális) alapértelmezés: gemini-2.5-flash-image
 //   ALLOWED_ORIGINS  (Text, opcionális) vesszővel elválasztva;
 //                    alapértelmezés: https://gerilla2027.douplademo.com
