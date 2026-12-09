@@ -1,6 +1,6 @@
 # GMK oktatói portrégeneráló
 
-Cím: https://gerilla2027.douplademo.com/kepgenerator/ · jelszó: `gmkkep-2027`
+Cím: https://gerilla2027.douplademo.com/kepgenerator/ · a jelszót Attilától kérd
 
 Feltöltesz egy fotót, a Gemini (Nano Banana) képmodell sötét öltönybe és fehér ingbe (férfi) vagy fekete blézerbe és fehér blúzba (nő) öltözteti, világosszürke stúdióháttér elé. A böngésző ezután levágja a hátteret, és letölthetővé teszi:
 
@@ -21,7 +21,7 @@ Feltöltesz egy fotót, a Gemini (Nano Banana) képmodell sötét öltönybe és
 2. **Cloudflare Worker:** https://dash.cloudflare.com → Workers & Pages → Create → Create Worker → név: `gmk-portre` → Deploy → Edit code. A `worker.js` teljes tartalmát másold be, majd Deploy.
 3. **Változók:** a Worker → Settings → Variables and Secrets:
    - `GEMINI_API_KEY` – típus: Secret – az 1. pont kulcsa
-   - `PASSWORD` – típus: Secret – `gmkkep-2027`
+   - `PASSWORD` – típus: Secret – az eszköz jelszava
    - (nem kötelező) `MODEL` – Text – pl. `gemini-3-pro-image-preview` (Nano Banana Pro, jobb, de kb. 0,134 USD/kép)
 4. **Bekötés:** másold ki a Worker címét (pl. `https://gmk-portre.valami.workers.dev`), és írd be a `config.js` `workerUrl` mezőjébe. Commit, push, és 1–2 perc múlva él.
 
