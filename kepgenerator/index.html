@@ -109,7 +109,7 @@
         <button id="go" class="primary" disabled>Portré készítése</button>
         <div id="status" class="status"></div>
         <ul class="tips">
-          <li>Egy generálás kb. 10–30 másodperc, és kb. <span class="costTxt">13</span> Ft.</li>
+          <li>Egy generálás kb. 10–30 másodperc.</li>
           <li>A háttér eltávolítása a gépeden fut, ingyenes. Első alkalommal pár másodperc, amíg betölt.</li>
         </ul>
       </div>
@@ -134,7 +134,7 @@
           </div>
           <p class="note">WordPressben: Médiatár → Új hozzáadása, majd a GMK Oktatók menüben az oktatóhoz kiválasztod. Az átlátszó WebP a fő kép, a négyzetes a kártyákhoz kell. Ha a haj körül csúnya a kivágás, használd a szürke változatot.</p>
           <div class="dl" style="margin-top:10px">
-            <button id="again" class="ghost">Újragenerálás (≈ <span class="costTxt">13</span> Ft)</button>
+            <button id="again" class="ghost">Újragenerálás</button>
           </div>
         </div>
         <div id="counter" class="counter"></div>
@@ -146,10 +146,8 @@
 <script type="module">
 const CFG = window.GMK_KEPGEN || {};
 const PW_HASH = "3e024c65cafd87c36e75bc515865f457957f553b4f0bda859d80e669f5d14fa7";
-const COST = CFG.costPerImageHuf || 13;
 const OUT_W = 800, OUT_H = 1000, SQ = 360, GREY = [200, 200, 200];
 const $ = (s) => document.querySelector(s);
-document.querySelectorAll(".costTxt").forEach((e) => (e.textContent = COST));
 
 let password = sessionStorage.getItem("gmkkep_pw") || "";
 let srcData = null;          // {b64, mime, url}
@@ -237,7 +235,7 @@ function setStatus(msg, err = false, busy = false) {
   $("#status").innerHTML = (busy ? '<span class="spin"></span>' : "") + msg;
 }
 function updateCounter() {
-  $("#counter").textContent = generated ? `Ebben a munkamenetben ${generated} generálás, kb. ${generated * COST} Ft.` : "";
+  $("#counter").textContent = generated ? `Ebben a munkamenetben ${generated} generálás.` : "";
 }
 
 async function generate() {
