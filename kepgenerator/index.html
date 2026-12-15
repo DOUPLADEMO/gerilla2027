@@ -106,6 +106,7 @@
         <label class="f" for="note">Megjegyzés a generátornak (nem kötelező)</label>
         <textarea id="note" maxlength="200" placeholder="pl. tartsa meg a szemüveget; legyen kicsit mosolygósabb"></textarea>
 
+        <label class="f"><input id="consent" type="checkbox"> Jogosult vagyok a fotó felhasználására és AI-feldolgozására. A fotót a Google Gemini szolgáltatása dolgozza fel; a háttér eltávolítása helyben történik.</label>
         <button id="go" class="primary" disabled>Portré készítése</button>
         <div id="status" class="status"></div>
         <ul class="tips">
@@ -145,24 +146,22 @@
 
 <script type="module">
 const CFG = window.GMK_KEPGEN || {};
-const PW_HASH = "3e024c65cafd87c36e75bc515865f457957f553b4f0bda859d80e669f5d14fa7";
 const OUT_W = 800, OUT_H = 1000, SQ = 360, GREY = [200, 200, 200];
 const $ = (s) => document.querySelector(s);
 
-let password = sessionStorage.getItem("gmkkep_pw") || "";
+let password = "";
 let srcData = null;          // {b64, mime, url}
 let out = null;              // kész vásznak
 let generated = +(sessionStorage.getItem("gmkkep_n") || 0);
 
 // ---------- Belépés ----------
-async function sha256(t) {
-  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
-  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
-}
 async function unlock(pw) {
-  if ((await sha256(pw)) !== PW_HASH) return false;
+  if (!CFG.workerUrl) throw new Error("A generáló szerver nincs beállítva.");
+  const res = await fetch(CFG.workerUrl, {method:"POST", headers:{"X-GMK-Password":pw,"X-GMK-Check":"1"}, signal:AbortSignal.timeout(15000), cache:"no-store"});
+  if (res.status === 401) return false;
+  if (!res.ok) throw new Error("A belépés átmenetileg nem elérhető.");
   password = pw;
-  sessionStorage.setItem("gmkkep_pw", pw);
+  $("#pw").value = "";
   $("#gate").classList.add("hidden");
   $("#app").classList.remove("hidden");
   updateCounter();
@@ -171,10 +170,10 @@ async function unlock(pw) {
 }
 $("#gateForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const ok = await unlock($("#pw").value);
+  let ok; try { ok = await unlock($("#pw").value); } catch (e) { $("#gateMsg").textContent = e.message; $("#gateMsg").className = "status err"; return; }
   if (!ok) { $("#gateMsg").textContent = "Hibás jelszó."; $("#gateMsg").className = "status err"; }
 });
-if (password) unlock(password);
+
 
 // ---------- Fájlnév ----------
 const slugify = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
@@ -195,10 +194,13 @@ function loadImg(src) {
   return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 }
 async function loadFile(f) {
+  if (f.size > 20 * 1024 * 1024) return setStatus("A fotó legfeljebb 20 MB lehet.", true);
   if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return setStatus("Ezt a formátumot nem tudom beolvasni. JPG, PNG vagy WebP kell.", true);
   const url = URL.createObjectURL(f);
   const img = await loadImg(url).catch(() => null);
+  URL.revokeObjectURL(url);
   if (!img) return setStatus("Nem sikerült beolvasni a képet.", true);
+  if (img.naturalWidth * img.naturalHeight > 40000000) return setStatus("A fotó felbontása túl nagy.", true);
   // Lekicsinyítés max. 1536 px-re, hogy olcsó és gyors legyen
   const s = Math.min(1, 1536 / Math.max(img.naturalWidth, img.naturalHeight));
   const c = document.createElement("canvas");
@@ -232,7 +234,9 @@ function warmup() {
 // ---------- Generálás ----------
 function setStatus(msg, err = false, busy = false) {
   $("#status").className = "status" + (err ? " err" : "");
-  $("#status").innerHTML = (busy ? '<span class="spin"></span>' : "") + msg;
+  const status = $("#status"); status.replaceChildren();
+  if (busy) { const spin = document.createElement("span"); spin.className = "spin"; status.append(spin); }
+  status.append(document.createTextNode(String(msg)));
 }
 function updateCounter() {
   $("#counter").textContent = generated ? `Ebben a munkamenetben ${generated} generálás.` : "";
@@ -240,6 +244,7 @@ function updateCounter() {
 
 async function generate() {
   if (!srcData) return;
+  if (!$("#consent").checked) return setStatus("Erősítsd meg a fotó felhasználási jogosultságát.", true);
   if (!CFG.workerUrl) return setStatus("A generáló szerver még nincs beállítva (config.js → workerUrl). Szólj Attilának.", true);
   $("#go").disabled = true; $("#again").disabled = true;
   try {
@@ -249,7 +254,7 @@ async function generate() {
       method: "POST",
       headers: { "Content-Type": "text/plain", "X-GMK-Password": password, "X-GMK-Gender": gender,
                  "X-GMK-Mime": srcData.mime, "X-GMK-Note": encodeURIComponent($("#note").value.trim().slice(0, 200)) },
-      body: srcData.b64,
+      body: srcData.b64, signal: AbortSignal.timeout(90000), cache: "no-store",
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error?.message || data.error || `Szerverhiba (${res.status})`);
