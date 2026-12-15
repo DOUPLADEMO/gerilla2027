@@ -106,6 +106,8 @@
         <label class="f" for="note">Megjegyzés a generátornak (nem kötelező)</label>
         <textarea id="note" maxlength="200" placeholder="pl. tartsa meg a szemüveget; legyen kicsit mosolygósabb"></textarea>
 
+        <label class="f" style="font-weight:500"><input id="mirror" type="checkbox"> <strong>Tükrözés</strong>: a kész portré vízszintesen tükrözve jön ki (ami jobbra néz, az balra fog). Utólag is átkapcsolható, újragenerálás nélkül.</label>
+
         <label class="f"><input id="consent" type="checkbox"> Jogosult vagyok a fotó felhasználására és AI-feldolgozására. A fotót a Google Gemini szolgáltatása dolgozza fel; a háttér eltávolítása helyben történik.</label>
         <button id="go" class="primary" disabled>Portré készítése</button>
         <div id="status" class="status"></div>
@@ -135,6 +137,7 @@
           </div>
           <p class="note">WordPressben: Médiatár → Új hozzáadása, majd a GMK Oktatók menüben az oktatóhoz kiválasztod. Az átlátszó WebP a fő kép, a négyzetes a kártyákhoz kell. Ha a haj körül csúnya a kivágás, használd a szürke változatot.</p>
           <div class="dl" style="margin-top:10px">
+            <button id="flip" class="ghost" aria-pressed="false">⇆ Tükrözés</button>
             <button id="again" class="ghost">Újragenerálás</button>
           </div>
         </div>
@@ -267,6 +270,8 @@ async function generate() {
 
     setStatus("Háttér eltávolítása…", false, true);
     out = await postprocess(`data:${data.mime};base64,${data.image}`);
+    out.mirrored = false;
+    if ($("#mirror").checked) mirrorOut();
     showResults();
     setStatus("Kész. Nézd meg, hasonlít-e, és ha igen, töltsd le.");
   } catch (e) {
@@ -344,6 +349,32 @@ function crop(src, b, opaque = false) {
   return c;
 }
 
+// ---------- Tükrözés (vízszintes, a böngészőben, kreditköltség nélkül) ----------
+function flipH(src) {
+  const c = canvas(src.width, src.height), g = c.getContext("2d", { willReadFrequently: true });
+  g.translate(src.width, 0); g.scale(-1, 1); g.drawImage(src, 0, 0);
+  return c;
+}
+// A kész képeket tükrözi, a négyzetes vágást újraszámolja a fej új helyéhez.
+function mirrorOut() {
+  out.grey = flipH(out.grey);
+  if (out.cut) out.cut = flipH(out.cut);
+  const box = out.cut ? headBox(out.cut) : { x: (OUT_W - 520) / 2, y: 40, s: 520 };
+  out.sqCut = out.cut ? crop(out.cut, box) : null;
+  out.sqGrey = crop(out.grey, box, true);
+  out.mirrored = !out.mirrored;
+}
+$("#flip").addEventListener("click", () => {
+  if (!out) return;
+  mirrorOut();
+  $("#mirror").checked = out.mirrored;
+  showResults();
+});
+// Ha már van kész kép, a jelölőnégyzet is azonnal átfordítja.
+$("#mirror").addEventListener("change", () => {
+  if (out && out.mirrored !== $("#mirror").checked) { mirrorOut(); showResults(); }
+});
+
 function paint(id, src) {
   const c = $(id); if (!src) { c.width = 1; c.height = 1; return; }
   c.width = src.width; c.height = src.height; c.getContext("2d").drawImage(src, 0, 0);
@@ -352,6 +383,8 @@ function showResults() {
   $("#emptyMsg").classList.add("hidden");
   $("#results").classList.add("on");
   paint("#cvCut", out.cut); paint("#cvGrey", out.grey); paint("#cvSq", out.sqCut || out.sqGrey);
+  $("#flip").setAttribute("aria-pressed", String(!!out.mirrored));
+  $("#flip").textContent = out.mirrored ? "⇆ Tükrözés visszavonása" : "⇆ Tükrözés";
   document.querySelectorAll('[data-dl="webp"],[data-dl="png"],[data-dl="sqwebp"],[data-dl="sqpng"]').forEach((b) => (b.disabled = !out.cut));
   if (!out.cut) setStatus("A háttér eltávolítása nem sikerült, a szürke változat letölthető.", true);
 }

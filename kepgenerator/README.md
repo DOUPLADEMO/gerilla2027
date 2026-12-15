@@ -10,6 +10,8 @@ Feltöltesz egy fotót, a Gemini (Nano Banana) képmodell sötét öltönybe és
 | `nev-sq.webp`, `nev-sq.png` | 360×360, átlátszó | kártyák |
 | `nev-szurke.jpg`, `nev-szurke-sq.jpg` | 800×1000 és 360×360, szürke háttér | ha a kivágás a haj körül nem szép |
 
+**Tükrözés:** ha az oktató a kész képen rossz irányba néz (pl. jobbra, de az oldalon balra kellene), pipáld be a *Tükrözés* négyzetet generálás előtt, vagy kattints az eredmény alatt a *⇆ Tükrözés* gombra. A tükrözés a böngészőben történik, nem generál újra, nem kerül pénzbe, és minden letölthető fájlra (átlátszó, szürke, négyzetes) vonatkozik. Figyelem: tükrözéskor az arc aszimmetriái (választék, anyajegy) is átfordulnak.
+
 ## Beállítás (egyszeri, kb. 10 perc)
 
 1. **Gemini API-kulcs:** https://aistudio.google.com/apikey → Create API key. A képgeneráláshoz fizetős (billing) projekt kell.
