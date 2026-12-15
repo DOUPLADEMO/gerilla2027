@@ -45,6 +45,8 @@ function corsHeaders(origin, env) {
     "Access-Control-Allow-Headers": "Content-Type, X-GMK-Password, X-GMK-Gender, X-GMK-Note, X-GMK-Mime, X-GMK-Check",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
   };
 }
 
@@ -68,9 +70,14 @@ export default {
     const cors = corsHeaders(origin, env);
     const h = (n) => request.headers.get(n) || "";
 
+    const allowed = (env.ALLOWED_ORIGINS || DEFAULT_ORIGINS).split(",").map(s=>s.trim());
+    if (!allowed.includes(origin)) return json({error:"Nem engedélyezett eredet."},403,cors);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (request.method !== "POST") return json({ error: "Csak POST kérés megengedett." }, 405, cors);
 
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    if (env.LOGIN_LIMITER && !(await env.LOGIN_LIMITER.limit({key:ip})).success)
+      return json({error:"Túl sok kérés. Próbáld később."},429,cors);
     if (!env.PASSWORD || !safeEqual(h("X-GMK-Password"), env.PASSWORD)) {
       return json({ error: "Hibás jelszó." }, 401, cors);
     }
@@ -84,11 +91,29 @@ export default {
     try { note = decodeURIComponent(h("X-GMK-Note")).slice(0, 200).replace(/[\r\n]+/g, " "); } catch {}
 
     // A törzs a nyers base64 kép. Nem parse-oljuk, csak ellenőrizzük, hogy nem tör-e ki a JSON-ból.
-    const image = await request.text();
+    const length = Number(h("Content-Length"));
+    if (length > MAX_INPUT_BYTES) return json({error:"Túl nagy kép."},413,cors);
+    const reader = request.body?.getReader();
+    if (!reader) return json({error:"Hiányzó kép."},400,cors);
+    const chunks = []; let size = 0;
+    while (true) {
+      const {done,value} = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_INPUT_BYTES) { await reader.cancel(); return json({error:"Túl nagy kép."},413,cors); }
+      chunks.push(value);
+    }
+    const decoder = new TextDecoder(); let image = "";
+    for (const chunk of chunks) image += decoder.decode(chunk,{stream:true});
+    image += decoder.decode();
     if (!image || image.length > MAX_INPUT_BYTES || image.indexOf('"') !== -1 || image.indexOf("\\") !== -1) {
       return json({ error: "Hiányzó vagy túl nagy kép." }, 400, cors);
     }
 
+    if (mime !== "image/jpeg" || !image.startsWith("/9j/") || image.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(image))
+      return json({error:"Érvénytelen JPEG képadat."},400,cors);
+    if (env.GENERATION_LIMITER && !(await env.GENERATION_LIMITER.limit({key:"gmk-global"})).success)
+      return json({error:"A generálási sebességkorlát elérve."},429,cors);
     const prompt = COMMON + OUTFIT[gender] + FRAMING + (note ? " Additional instruction from the editor: " + note : "");
     const model = env.MODEL || DEFAULT_MODEL;
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
@@ -97,11 +122,14 @@ export default {
       '{"text":' + JSON.stringify(prompt) + "}]}]," +
       '"generationConfig":{"responseModalities":["IMAGE"],"imageConfig":{"aspectRatio":"4:5"}}}';
 
-    const gRes = await fetch(url, {
+    let gRes;
+    try { gRes = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
       body: payload,
-    });
+      signal: AbortSignal.timeout(75000),
+    }); } catch { return json({error:"A képgeneráló szolgáltatás nem válaszol."},504,cors); }
+    if (!gRes.ok) return json({error:"A képgenerálás sikertelen. Próbáld később."},gRes.status===429?429:502,cors);
 
     // A Gemini válaszát változatlanul továbbadjuk; a böngésző veszi ki belőle a képet.
     return new Response(gRes.body, {
